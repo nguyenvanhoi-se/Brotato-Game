@@ -125,7 +125,6 @@ public class EnemyContactDamage : MonoBehaviour
     }
 }
 
-using UnityEngine;
 
 public class EnemyContactDamage : MonoBehaviour
 {
