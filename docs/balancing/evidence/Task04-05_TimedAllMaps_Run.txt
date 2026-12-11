@@ -1,0 +1,35 @@
+TASK-04/05 timed all-map Play Mode smoke
+Date: 2026-12-03
+Scene: Assets/Scenes/BalancingTest.unity
+Unity Editor: 6000.3.25f1
+Result: PASS for timed farm phases and map progression to Tundra Boss entry; no Boss kill/clear claimed.
+
+Run conditions:
+- Launched through the Editor test hook before Play Mode so phase 1 timing began from a fresh scene start.
+- Runtime-only test harness disabled Player movement and weapon aim and set a temporary 100,000 HP buffer. The buffer is needed because MapManager.RestoreFullHealth re-enables damage at map transitions. No serialized/gameplay value was changed.
+- Unity Editor update observed each real Play Mode phase timer; each expected 40s farm phase measured 40.0s (tolerance +/-1.5s).
+- At Moon and Inferno Boss entry, the Editor-only phase-advance hook skipped the blocked Boss phase to continue measuring later maps. At Tundra Boss entry the run stopped without clearing it.
+- Current Player remained stationary. This test validates map/phase timer progression, not combat survival, XP pacing, Boss behavior or win rate.
+
+Observed farm phase timers:
+| Map | Phase 1 | Phase 2 | Phase 3 | Farm total |
+|---|---:|---:|---:|---:|
+| Forest | 40.0s | 40.0s | 40.0s | 120s |
+| Moon | 40.0s | 40.0s | 40.0s | 120s |
+| Inferno | 40.0s | 40.0s | 40.0s | 120s |
+| Tundra | 40.0s | 40.0s | 40.0s | 120s |
+
+The test runner PASS marker reports all 12 timers and TundraBossEntered=True. Total measured farm time is 480 seconds (8 minutes), excluding Boss target windows. Serialized map settings retain their Boss target duration; Boss windows at Moon/Inferno were bypassed only by the Editor hook.
+
+Spawn telemetry (stationary-player run; cumulative counters at each phase end):
+- Forest phases: 4/6/7 spawn successes, alive 5/7/8, cap-blocked 12/33/59; kills 0, EXP 0, level 1.
+- Moon phases: 7/10/12 successes, alive 7/10/12, cap-blocked 16/44/79; kills 0, EXP 0, level 1.
+- Inferno phases: 9/13/16 successes, alive 9/13/16, cap-blocked 17/47/86; kills 0, EXP 0, level 1.
+- Tundra phases: 11/16/20 successes, alive 11/16/20, cap-blocked 18/50/96; kills 0, EXP 0, level 1.
+- Spawn attempts equal successful spawns in these phase-end snapshots; cap-blocked counts are attempted scheduled spawn slots rejected because the living cap was full.
+
+Observed limits:
+- Boss prefabs are missing EnemyHealth/AI; the scene logged the expected blocked-Boss state and did not report Victory.
+- The Player accumulated incoming damage despite the temporary HP buffer. This is not a survival test and the HP buffer remained runtime-only.
+- Because the Player did not attack, these telemetry counts cannot validate intended EXP/level targets. Enemy counts after phase changes also remain subject to the existing carryover policy; map transitions clear enemies.
+- Unity MCP was unavailable. Editor Console showed no C# compile/runtime errors during the successful run; expected blocked-Boss warnings were present. An earlier exploratory run (not used as evidence) died after MapManager re-enabled damage; a subsequent fresh timed run passed.

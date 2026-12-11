@@ -1,0 +1,121 @@
+PASS: Saved scene has managers, player and camera follow
+PASS: WaveManager explicitly references EnemySpawner
+PASS: Camera follows Player XY and preserves Z
+PASS: Only circle collider enabled on saved Bullet prefab
+PASS: Brown combat prefab has EnemyController
+PASS: Real Physics2D overlap with two bullet colliders deals exactly 10 damage
+PASS: Repeated trigger callback consumes only one bullet hit
+PASS: Enemy HP clamps at zero
+PASS: Player damage cooldown rejects immediate second hit
+PASS: Map 1 wave duration/interval
+PASS: Wave 1 exact alive cap
+PASS: Wave 1 spawned HP/speed by type: Enemy_Normal_Brown(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 1 spawned HP/speed by type: Enemy_Normal_Brown(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 1 spawned HP/speed by type: Enemy_Normal_Brown(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 1 spawned HP/speed by type: Enemy_Normal_Brown(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 1 spawned HP/speed by type: Enemy_Normal_Brown(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 1 spawned HP/speed by type: Enemy_Normal_Brown(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 1 spawned HP/speed by type: Enemy_Normal_Brown(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 1 spawned HP/speed by type: Enemy_Normal_Brown(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 1 spawned HP/speed by type: Enemy_Normal_Brown(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 1 spawned HP/speed by type: Enemy_Normal_Brown(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Replenish dead enemy without exceeding cap
+PASS: Timer ends wave, freezes and clears combat
+PASS: Player HP preserved and protected between waves
+PASS: Visible two-second intermission
+PASS: Next wave resumes combat
+PASS: Map 2 wave duration/interval
+PASS: Wave 2 exact alive cap
+PASS: Wave 2 spawned HP/speed by type: Enemy_Normal_Green(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 2 spawned HP/speed by type: Enemy_Normal_Green(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 2 spawned HP/speed by type: Enemy_Normal_Green(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 2 spawned HP/speed by type: Enemy_Normal_Green(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 2 spawned HP/speed by type: Enemy_Normal_Green(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 2 spawned HP/speed by type: Enemy_Normal_Green(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 2 spawned HP/speed by type: Enemy_Normal_Green(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 2 spawned HP/speed by type: Enemy_Normal_Green(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 2 spawned HP/speed by type: Enemy_Normal_Green(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 2 spawned HP/speed by type: Enemy_Normal_Green(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Replenish dead enemy without exceeding cap
+PASS: Timer ends wave, freezes and clears combat
+PASS: Player HP preserved and protected between waves
+PASS: Visible two-second intermission
+PASS: Next wave resumes combat
+PASS: Map 3 wave duration/interval
+PASS: Wave 3 exact alive cap
+PASS: Wave 3 spawned HP/speed by type: Enemy_Normal_Red(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 3 spawned HP/speed by type: Enemy_Normal_Red(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 3 spawned HP/speed by type: Enemy_Normal_Red(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 3 spawned HP/speed by type: Enemy_Normal_Red(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 3 spawned HP/speed by type: Enemy_Normal_Red(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 3 spawned HP/speed by type: Enemy_Normal_Red(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 3 spawned HP/speed by type: Enemy_Normal_Red(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 3 spawned HP/speed by type: Enemy_Normal_Red(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 3 spawned HP/speed by type: Enemy_Normal_Red(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 3 spawned HP/speed by type: Enemy_Normal_Red(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Replenish dead enemy without exceeding cap
+PASS: Timer ends wave, freezes and clears combat
+PASS: Player HP preserved and protected between waves
+PASS: Visible two-second intermission
+PASS: Next wave resumes combat
+PASS: Map 4 wave duration/interval
+PASS: Wave 4 exact alive cap
+PASS: Wave 4 spawned HP/speed by type: Enemy_Normal_Snow(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 4 spawned HP/speed by type: Enemy_Normal_Snow(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 4 spawned HP/speed by type: Enemy_Normal_Snow(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 4 spawned HP/speed by type: Enemy_Normal_Snow(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 4 spawned HP/speed by type: Enemy_Normal_Snow(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 4 spawned HP/speed by type: Enemy_Normal_Snow(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 4 spawned HP/speed by type: Enemy_Normal_Snow(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 4 spawned HP/speed by type: Enemy_Normal_Snow(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 4 spawned HP/speed by type: Enemy_Normal_Snow(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Wave 4 spawned HP/speed by type: Enemy_Normal_Snow(Clone) actual=10/2 expected=10/2
+PASS: Spawn outside camera
+PASS: Replenish dead enemy without exceeding cap
+PASS: Timer ends wave, freezes and clears combat
+PASS: Player HP preserved and protected between waves
+PASS: Map 4 ends in Victory
+PASS: Restart after Victory resets full round
+PASS: Lethal damage clamps Player HP and enters Game Over
+PASS: Restart after Game Over resets round
+PASS: No runtime errors during regression
+ALL CHECKS PASSED

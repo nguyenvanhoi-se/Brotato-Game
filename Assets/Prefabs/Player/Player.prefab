@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 101251162787315025}
   - component: {fileID: 4453453890230136692}
   - component: {fileID: 171131673329138870}
+  - component: {fileID: 3132471975294140934}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -112,7 +113,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   moveSpeed: 5
-  playerVisual: {fileID: 2909190905116394678}
+  playerVisual: {fileID: 0}
+--- !u!114 &3132471975294140934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 540087559500903627}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9ea7ccabe7acc746ae5fb6930c54e18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  maxHealth: 100
+  damageCooldown: 0.75
+  currentHealth: 0
 --- !u!1 &3373374208895283788
 GameObject:
   m_ObjectHideFlags: 0
@@ -123,6 +139,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2909190905116394678}
   - component: {fileID: 3524623046995364539}
+  - component: {fileID: 1745986164194860456}
+  - component: {fileID: 7656164236316062231}
   m_Layer: 0
   m_Name: PlayerVisual
   m_TagString: Untagged
@@ -194,7 +212,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 3fa0b25a83d64244f94342f03943e78e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 52881f24bf3bf6b47a589e8902198675, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -204,3 +222,37 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &1745986164194860456
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3373374208895283788}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 5856dc2febabece4eb479a686a30ced7, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7656164236316062231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3373374208895283788}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70faaa0869370f84386ba4bc8b6ce994, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSpriteAnimator

@@ -1,0 +1,13 @@
+mode,path,branch,level,slot,skill,target_hp,moving,group_size,trial,cast,hits,critical_hits,damage,area_damage,area_victims,group_kills,elapsed_s,cooldown_s,hp_before,hp_after,move_min,frozen,chilled,displacement,notes
+C,Gun,Shotgun,50,Q,Lưỡi đạn càn quét,100,false,5,1,true,1,0,85,470,5,0,4,4,385,385,1,false,false,0,survived
+C,Gun,Shotgun,50,Q,Lưỡi đạn càn quét,100,false,8,1,true,1,1,100,770,8,0,4.003,4,385,385,1,false,false,0,survived
+C,Gun,Shotgun,50,Q,Lưỡi đạn càn quét,100,false,5,2,true,1,1,100,485,5,0,4.001,4,385,385,1,false,false,0,survived
+C,Gun,Shotgun,50,Q,Lưỡi đạn càn quét,100,false,8,2,true,1,1,100,725,8,0,4.007,4,385,385,1,false,false,0,survived
+C,Gun,Shotgun,50,E,Giáp phản pháo,100,false,5,1,true,0,0,0,0,0,0,4.007,6,385,385,1,false,false,0,survived
+C,Gun,Shotgun,50,E,Giáp phản pháo,100,false,8,1,true,0,0,0,0,0,0,4.009,6,385,385,1,false,false,0,survived
+C,Gun,Shotgun,50,E,Giáp phản pháo,100,false,5,2,true,0,0,0,0,0,0,4.011,6,385,385,1,false,false,0,survived
+C,Gun,Shotgun,50,E,Giáp phản pháo,100,false,8,2,true,0,0,0,0,0,0,4.007,6,385,385,1,false,false,0,survived
+C,Gun,Shotgun,50,R,Lốc lửa,100,false,5,1,true,3,3,100,500,5,0,6.002,12,385,385,1,false,false,0,survived
+C,Gun,Shotgun,50,R,Lốc lửa,100,false,8,1,true,4,1,100,800,8,0,6.008,12,385,385,1,false,false,0,survived
+C,Gun,Shotgun,50,R,Lốc lửa,100,false,5,2,true,3,3,100,500,5,0,6.006,12,385,385,1,false,false,0,survived
+C,Gun,Shotgun,50,R,Lốc lửa,100,false,8,2,true,4,1,100,800,8,0,6.007,12,385,385,1,false,false,0,survived

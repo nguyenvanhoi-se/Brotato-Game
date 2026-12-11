@@ -1,0 +1,251 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!29 &1
+OcclusionCullingSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_OcclusionBakeSettings:
+    smallestOccluder: 5
+    smallestHole: 0.25
+    backfaceThreshold: 100
+  m_SceneGUID: 00000000000000000000000000000000
+  m_OcclusionCullingData: {fileID: 0}
+--- !u!104 &2
+RenderSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 10
+  m_Fog: 0
+  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_FogMode: 3
+  m_FogDensity: 0.01
+  m_LinearFogStart: 0
+  m_LinearFogEnd: 300
+  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+  m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
+  m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
+  m_AmbientIntensity: 1
+  m_AmbientMode: 3
+  m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
+  m_SkyboxMaterial: {fileID: 0}
+  m_HaloStrength: 0.5
+  m_FlareStrength: 1
+  m_FlareFadeSpeed: 3
+  m_HaloTexture: {fileID: 0}
+  m_SpotCookie: {fileID: 10001, guid: 0000000000000000e000000000000000, type: 0}
+  m_DefaultReflectionMode: 0
+  m_DefaultReflectionResolution: 128
+  m_ReflectionBounces: 1
+  m_ReflectionIntensity: 1
+  m_CustomReflection: {fileID: 0}
+  m_Sun: {fileID: 0}
+  m_UseRadianceAmbientProbe: 0
+--- !u!157 &3
+LightmapSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 13
+  m_BakeOnSceneLoad: 0
+  m_GISettings:
+    serializedVersion: 2
+    m_BounceScale: 1
+    m_IndirectOutputScale: 1
+    m_AlbedoBoost: 1
+    m_EnvironmentLightingMode: 0
+    m_EnableBakedLightmaps: 0
+    m_EnableRealtimeLightmaps: 0
+  m_LightmapEditorSettings:
+    serializedVersion: 12
+    m_Resolution: 2
+    m_BakeResolution: 40
+    m_AtlasSize: 1024
+    m_AO: 0
+    m_AOMaxDistance: 1
+    m_CompAOExponent: 1
+    m_CompAOExponentDirect: 0
+    m_ExtractAmbientOcclusion: 0
+    m_Padding: 2
+    m_LightmapParameters: {fileID: 0}
+    m_LightmapsBakeMode: 1
+    m_TextureCompression: 1
+    m_ReflectionCompression: 2
+    m_MixedBakeMode: 2
+    m_BakeBackend: 2
+    m_PVRSampling: 1
+    m_PVRDirectSampleCount: 32
+    m_PVRSampleCount: 512
+    m_PVRBounces: 2
+    m_PVREnvironmentSampleCount: 256
+    m_PVREnvironmentReferencePointCount: 2048
+    m_PVRFilteringMode: 1
+    m_PVRDenoiserTypeDirect: 1
+    m_PVRDenoiserTypeIndirect: 1
+    m_PVRDenoiserTypeAO: 1
+    m_PVRFilterTypeDirect: 0
+    m_PVRFilterTypeIndirect: 0
+    m_PVRFilterTypeAO: 0
+    m_PVREnvironmentMIS: 1
+    m_PVRCulling: 1
+    m_PVRFilteringGaussRadiusDirect: 1
+    m_PVRFilteringGaussRadiusIndirect: 1
+    m_PVRFilteringGaussRadiusAO: 1
+    m_PVRFilteringAtrousPositionSigmaDirect: 0.5
+    m_PVRFilteringAtrousPositionSigmaIndirect: 2
+    m_PVRFilteringAtrousPositionSigmaAO: 1
+    m_ExportTrainingData: 0
+    m_TrainingDataDestination: TrainingData
+    m_LightProbeSampleCountMultiplier: 4
+  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
+  m_LightingSettings: {fileID: 0}
+--- !u!196 &4
+NavMeshSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_BuildSettings:
+    serializedVersion: 3
+    agentTypeID: 0
+    agentRadius: 0.5
+    agentHeight: 2
+    agentSlope: 45
+    agentClimb: 0.4
+    ledgeDropHeight: 0
+    maxJumpAcrossDistance: 0
+    minRegionArea: 2
+    manualCellSize: 0
+    cellSize: 0.16666667
+    manualTileSize: 0
+    tileSize: 256
+    buildHeightMesh: 0
+    maxJobWorkers: 0
+    preserveTilesOutsideBounds: 0
+    debug:
+      m_Flags: 0
+  m_NavMeshData: {fileID: 0}
+--- !u!1 &100
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 101}
+  - component: {fileID: 102}
+  m_Layer: 0
+  m_Name: Gun Skill Test Arena
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &101
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fbaaf907fe34038a2b7ef7bd146e103, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::GunSkillTestArena
+  playerPrefab: {fileID: 540087559500903627, guid: 2688a21ddc9d2df4ca3741a785e80ee1, type: 3}
+  enemyPrefab: {fileID: 7668070656183893105, guid: c2d12958e9d2ec94880a6cea5e68e76b, type: 3}
+  spriteMaterial: {fileID: 2100000, guid: b672de8286489be42ae317d350a2bb06, type: 2}
+  gunSprite: {fileID: 858280534771468510, guid: 77836970e29889d4ba2d463482475140, type: 3}
+  echoGunSprite: {fileID: 21300000, guid: aab85f3929c74db3adf31d8bf46c2bd2, type: 3}
+  bulletSprite: {fileID: 21300000, guid: 8fbaaf907fe34038a2b7ef7bd146e110, type: 3}
+  pistolShots: {fileID: 2800000, guid: 1c1b94d55d8fcc244abb839960425d6e, type: 3}
+  shotgunMuzzle: {fileID: 2800000, guid: 73701900b6fbe8f47b496debc6e53440, type: 3}
+  smgMuzzle: {fileID: 2800000, guid: e23fd3db22fccc3448776cbb0895e618, type: 3}
+  plasmaShot: {fileID: 2800000, guid: ced0a2bdf0cf40d08c06974760345c5c, type: 3}
+  echoLaser: {fileID: 2800000, guid: 5b545e5c9b734afcbc6015f7e5fc7b68, type: 3}
+  iceLance: {fileID: 2800000, guid: 6c3b7daeb1685f84986100354f0bf60a, type: 3}
+  frostBreath: {fileID: 2800000, guid: eb729a0d5e184aa4ebade2946cb2054a, type: 3}
+  gunTracer: {fileID: 2800000, guid: fa8a9c462d614e64d807222bbe9cce76, type: 3}
+  cannonballMuzzle: {fileID: 2800000, guid: 7b28a3a3b6b6a874bbbfd92298f148a6, type: 3}
+  piercingSprite: {fileID: 21300000, guid: 8fbaaf907fe34038a2b7ef7bd146e111, type: 3}
+  coreTwoSheets:
+  - {fileID: 2800000, guid: a2cb12295e8cccb7f058c0f67cd1933b, type: 3}
+  - {fileID: 2800000, guid: 05212dd6b37535518f77415fcb9d68c5, type: 3}
+  - {fileID: 2800000, guid: 23a574c0b6d682c336fb150ea6aba994, type: 3}
+  - {fileID: 2800000, guid: 41e56d94e379d537e7a2d916e15b2c46, type: 3}
+  - {fileID: 2800000, guid: b4c4161306fcefcbb3a5a57c450663b9, type: 3}
+  - {fileID: 2800000, guid: 97eaafc4ed1bbde857a6daf8c15ecd9a, type: 3}
+  - {fileID: 2800000, guid: d75c44a4375ea9bacb61add8e55f2f1f, type: 3}
+  - {fileID: 2800000, guid: e70764590048399e84c1ea83fa144e37, type: 3}
+  - {fileID: 2800000, guid: 69c60c42aad74d86cb5ada029dcc1869, type: 3}
+  - {fileID: 2800000, guid: 3138d8ebcf5563d841ee3ae64b4178b2, type: 3}
+  - {fileID: 2800000, guid: 0560dfc3400a53a984a894e73c23de55, type: 3}
+  ultimateSheets:
+  - {fileID: 2800000, guid: 188db2211d4a7eceaa32f00bff6ffccf, type: 3}
+  - {fileID: 2800000, guid: 469853960f545fedbe355c1419af975b, type: 3}
+  - {fileID: 2800000, guid: c9e1521d6854ff07ccff8469f1d0bf57, type: 3}
+  - {fileID: 2800000, guid: ada0c606e10a062e33bb17ae35d2283b, type: 3}
+  - {fileID: 2800000, guid: 50bc7c3e8a46d2eb1cb9d2e85889db98, type: 3}
+  - {fileID: 2800000, guid: bfa20d9b98e9f198b606baa7ce98b3b3, type: 3}
+  - {fileID: 2800000, guid: acaa163cdfbcfcd948779d8c79c560b7, type: 3}
+  - {fileID: 2800000, guid: 3d0b976cea78fa74effa726154ba1345, type: 3}
+  - {fileID: 2800000, guid: 7114fb07de74c9838182f415fe2d5dd4, type: 3}
+  - {fileID: 2800000, guid: 9efd889c4ab4c5d6011de413847b6355, type: 3}
+  grenadeAtlas: {fileID: 2800000, guid: 9fe7cce684ea45b6a987d144908cc721, type: 3}
+  meteorAtlas: {fileID: 2800000, guid: 76abe00f97df4f0ca4d3d7ca721eec05, type: 3}
+  updatedSkillSheets:
+  - {fileID: 2800000, guid: a67eb9a116f66e48c7365e18f5a8340d, type: 3}
+  - {fileID: 2800000, guid: 6577b00362d4547a0e4088f3345bc321, type: 3}
+  - {fileID: 2800000, guid: 8cf42f37e56e98c1c83b3bd4aaeb3547, type: 3}
+  - {fileID: 2800000, guid: febf1f76b21402a126214a86ead86617, type: 3}
+  - {fileID: 2800000, guid: 2201547fd5502932fca7799149bd81f9, type: 3}
+  - {fileID: 2800000, guid: 935e2d14ebfa495d9fec13fe4be21733, type: 3}
+  - {fileID: 2800000, guid: 06d03a29a8a953b4c8e407e4d5020bd3, type: 3}
+  - {fileID: 2800000, guid: 78b9bb12101ade83aa334631c3a16c1d, type: 3}
+  pixelSkillSheets:
+  - {fileID: 2800000, guid: 57510f85826ee0248ae5aa2d80fb43bb, type: 3}
+  - {fileID: 2800000, guid: bbef148de9a2eaf41a0ac69d067d14eb, type: 3}
+  - {fileID: 2800000, guid: 7041c9a63b495d67a17e6e17700349ca, type: 3}
+  - {fileID: 2800000, guid: 636b9c78e3585971828502b035e27041, type: 3}
+  - {fileID: 2800000, guid: e5ad30ea297350fda91df46a033da248, type: 3}
+  - {fileID: 2800000, guid: db6f77dfcc9cf0e478b12d66fd04b9dd, type: 3}
+  - {fileID: 2800000, guid: c256b5b2a9f5557dafc907157bf5f6bd, type: 3}
+  - {fileID: 2800000, guid: 61e5bd2accb2545da977174b6cf2b9af, type: 3}
+  - {fileID: 2800000, guid: 300b7acb293c08149a202f3388bb87e5, type: 3}
+  - {fileID: 2800000, guid: 8cf3574898085bba834b8d63d1fb4f7b, type: 3}
+  - {fileID: 2800000, guid: df6f43a9ff845bbc96e6e5b3286e50e5, type: 3}
+  - {fileID: 2800000, guid: 40bd68ac1a085a46ad34fabaee8948b5, type: 3}
+  - {fileID: 2800000, guid: b67fe2366d4e55c0bb0bbf52a5dbb510, type: 3}
+  - {fileID: 2800000, guid: 9ed2262befac5750b570ad8cc1708907, type: 3}
+  - {fileID: 2800000, guid: d8b79a2d853b5d838d278a392bc943b0, type: 3}
+  - {fileID: 2800000, guid: cd9809c552575f4a8dd287d38dac325e, type: 3}
+  - {fileID: 2800000, guid: d5d98ba39de349ab90928cd9c05f4d01, type: 3}
+  - {fileID: 2800000, guid: 445aed7294fe46b98ba28b339c5ac15c, type: 3}
+  - {fileID: 2800000, guid: d4c9d333bed54bf5866e15b76401a793, type: 3}
+  - {fileID: 2800000, guid: 2eed06c4efe0458a8849fb6a3eca3a90, type: 3}
+  - {fileID: 2800000, guid: 853f9edcc46c4ab682c8b2f8f95426c1, type: 3}
+  - {fileID: 2800000, guid: 9a6e4cf38fc54a57b831854298c63afc, type: 3}
+  - {fileID: 2800000, guid: 6f0ab42199a34007b994f9803f378f33, type: 3}
+  - {fileID: 2800000, guid: a4295250249140aaa6aad415eb4c9436, type: 3}
+  - {fileID: 2800000, guid: fb9a39f253194d668a7c802ee4d4391f, type: 3}
+  - {fileID: 2800000, guid: 2cd00880fd0b440db0545eec8522606d, type: 3}
+  - {fileID: 2800000, guid: d6cc662f78d24b99875e9b0a5d51ab32, type: 3}
+  - {fileID: 2800000, guid: 0505d0664399415ab96a805aa195d260, type: 3}
+  - {fileID: 2800000, guid: 59658ca6dfb2433faf6f534afa40e170, type: 3}
+  skillNoGlowMaterial: {fileID: 2100000, guid: 8a43a23248add6e4895b1b1633316d2c, type: 2}
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 101}

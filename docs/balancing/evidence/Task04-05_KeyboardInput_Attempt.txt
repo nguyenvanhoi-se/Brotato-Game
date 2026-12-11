@@ -1,0 +1,14 @@
+TASK-04/05 keyboard input attempt for Mage Q/E/R
+Date: 2026-12-03
+Scene: Assets/Scenes/BalancingTest.unity
+Unity: 6000.3.25f1
+
+Setup and action:
+- Play Mode, selected Mage/Hỏa through the existing class/branch UI.
+- Advanced progression to Level 40 with the Editor-only synthetic EXP/choice smoke; Q/E/R were selected and the queue closed.
+- Focused the GameView and sent Q, E, and R one at a time through desktop UI automation, observing the GameView after each input.
+- Stopped Play Mode without saving.
+
+Result: **NEEDS VERIFICATION**, not PASS or FAIL. The screenshots did not provide an unambiguous per-key cooldown/effect transition; the automation may not have delivered frame-scoped key-down events reliably. The same session's isolated Play Mode `TryCast` smoke passed Q/E/R and measured their cooldown starts; see `Task04-05_MageQERCastSmoke.txt`.
+
+No gameplay, scene, prefab, or serialized values were changed by this attempt. Synthetic EXP is not kill-earned progression.

@@ -1,0 +1,17 @@
+mode,path,branch,level,target_hp,moving,trial,hits,critical_hits,damage,elapsed_s,ttk_from_first_hit_s,dps,player_hp,player_speed,enemy_speed,start_distance,end_distance,notes
+C,Mage,Light,15,100,false,1,9,0,100,2.806,2.773,35.635,158,5.875,2,7,7,killed
+C,Mage,Light,15,100,false,2,9,0,100,1.057,1.038,94.569,158,5.875,2,7,7,killed
+C,Mage,Light,15,100,true,1,8,0,84,18.012,1.019,4.664,158,5.875,2,7,0,timeout
+C,Mage,Light,15,100,true,2,9,0,100,1.042,1.027,95.975,158,5.875,2,7,4.96,killed
+C,Mage,Light,28,100,false,1,7,0,100,0.779,0.764,128.337,218,6.663,2,7,7,killed
+C,Mage,Light,28,100,false,2,7,0,100,0.78,0.763,128.15,218,6.663,2,7,7,killed
+C,Mage,Light,28,100,true,1,7,0,100,0.769,0.752,130.034,218,6.663,2,7,5.48,killed
+C,Mage,Light,28,100,true,2,7,0,100,0.785,0.53,127.378,218,6.663,2,7,5.48,killed
+C,Mage,Light,40,100,false,1,6,0,100,0.523,0.506,191.103,279,7.45,2,7,7,killed
+C,Mage,Light,40,100,false,2,5,0,100,0.512,0.496,195.142,279,7.45,2,7,7,killed
+C,Mage,Light,40,100,true,1,5,0,100,0.281,0.263,355.529,279,7.45,2,7,6.48,killed
+C,Mage,Light,40,100,true,2,5,0,100,0.269,0.252,372.047,279,7.45,2,7,6.52,killed
+C,Mage,Light,50,100,false,1,5,0,100,0.259,0.241,386.74,346,8.325,2,7,7,killed
+C,Mage,Light,50,100,false,2,5,0,100,0.248,0.23,403.019,346,8.325,2,7,7,killed
+C,Mage,Light,50,100,true,1,4,0,100,0.03,0.014,3378.797,346,8.325,2,7,6.96,killed
+C,Mage,Light,50,100,true,2,5,0,100,0.246,0.226,406.765,346,8.325,2,7,6.56,killed

@@ -1,0 +1,5 @@
+mode,path,branch,level,target_hp,moving,trial,hits,critical_hits,damage,elapsed_s,ttk_from_first_hit_s,dps,player_hp,player_speed,enemy_speed,start_distance,end_distance,notes
+proposed,Mage,Light,4,100,true,1,4,0,40,18.004,0.76,2.222,104,5.15,2,7,0,timeout
+proposed,Mage,Light,4,100,true,2,6,0,60,18.009,0.763,3.332,104,5.15,2,7,0,timeout
+proposed,Mage,Light,15,100,true,1,8,0,84,18.011,1.022,4.664,135,5.5,2,7,0,timeout
+proposed,Mage,Light,15,100,true,2,10,0,96,18.004,1.041,5.332,135,5.5,2,7,0,timeout

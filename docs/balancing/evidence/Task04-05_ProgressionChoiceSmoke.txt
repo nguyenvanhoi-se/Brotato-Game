@@ -1,0 +1,18 @@
+TASK-04 progression choice queue smoke — 2026-12-03
+
+Scene: Assets/Scenes/BalancingTest.unity, Play Mode, isolated test scene.
+
+Compile:
+*** Tundra build success (0.72 seconds), 5 items updated, 1709 evaluated
+
+Unity Play Mode log:
+[Progression Choice Smoke] Level 15 / FirstCore; options: Lưỡi đạn càn quét, Áp lực công phá, Phun lửa
+[Progression Choice Smoke] Level 28 / SecondCore; options: Giáp phản pháo, Lưỡi cưa bám đuổi
+[Progression Choice Smoke] Level 40 / Ultimate; options: Lốc lửa, Lồng đạn Hexcore, Pháo đài cơ động
+[Progression Choice Smoke] PASS; level=40; Q/E/R=0/0/0; choices=17; pausedAtEveryChoice=True; queueCleared=True; XP was synthetic, not kill-earned.
+
+Visual Play Mode observation: Level 40 HUD; Q and E reported ready; R showed 3/3 charges. The harness chose the first option at each menu using the existing `Choose` method.
+
+Pass means the existing progression stages generated cards at L15/L28/L40, choice processing paused at each card and resumed after clearing all queued choices. It does not mean the player cast these skills or that XP came from enemies.
+
+Not verified: click-driven UI, Q/E/R effects/cooldowns, Mage or Melee skill branches, kill-earned Level 40 pacing, wave timer freeze across real elapsed time, map persistence, Mage XP multiplier, and Melee lifesteal. Scene was not saved.

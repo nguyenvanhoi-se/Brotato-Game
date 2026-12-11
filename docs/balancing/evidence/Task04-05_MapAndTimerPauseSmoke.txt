@@ -1,0 +1,23 @@
+TASK-04/05 map transition and upgrade timer pause smoke
+Date: 2026-12-03
+Scene: Assets/Scenes/BalancingTest.unity (Play Mode only; no scene saved)
+
+Compile
+- Unity Editor log: Tundra build success (0.51 seconds), 5 items updated, 1709 evaluated.
+- Latest build result is at Editor.log line 60302. Earlier compile errors in the log are from intermediate harness revisions; this successful build came after them.
+
+Map transition result
+[Map Progression Persistence Smoke] PASS; map=1:Moon; phase=1; actorX=0->35; mapCenterX=35; actorMoved=True; levelXp=4/0->4/0; mageMultiplier=1.2; progressionPreserved=True; level-4 setup XP was synthetic; phases advanced through the existing WaveManager method.
+
+Interpretation and limits
+- Existing Mage/Hỏa actor was selected; the existing WaveManager advanced from Forest to Moon and the actor moved to Moon's serialized center. Level, current EXP, and Mage multiplier were retained.
+- The harness invoked the existing private AdvanceMapPhase method three times; it did not wait through the 40-second farm phases or validate natural wave-end timing. Level-4 setup XP was synthetic.
+- This run exposed a missing handoff for selected actor/health on map changes. MapManager now accepts the selected actor binding and emits PlayerRelocated; CharacterProgressionTest subscribes and synchronizes the integrated Melee controller's simulated position on relocation. The evidence directly exercises Mage relocation; Melee relocation is only compile-checked and remains Needs verification.
+
+Upgrade timer pause result
+[Upgrade Timer Pause Smoke] PASS; pausedAtChoice=True; choiceStillOpen=True; timeScale=0; remaining=32.459->32.459; wait=1.25s editor real time; XP used to open choice was synthetic.
+
+Interpretation and limits
+- With the existing level-choice panel open, the Editor real-time wait was 1.25 seconds and WaveManager.RemainingTime did not change; timeScale remained 0 and the choice remained active.
+- Synthetic +1 EXP calls opened the choice. This does not prove mouse selection, timer resume after manual UI input, or ordinary earned-XP pacing. The progression choice queue smoke separately verifies queue clear resumes timeScale.
+- Play Mode was stopped without saving BalancingTest. No primary scene or prefab was modified.

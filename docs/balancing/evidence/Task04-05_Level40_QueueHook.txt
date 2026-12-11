@@ -1,0 +1,15 @@
+TASK-04 Level 40 queue hook — 2026-12-03
+
+Scope: isolated Assets/Scenes/BalancingTest.unity Play Mode; Editor-only test hook. No gameplay scene or prefab was saved.
+
+Compile evidence (Unity Editor.log):
+*** Tundra build success (0.68 seconds), 5 items updated, 1709 evaluated
+
+Play Mode log:
+[BalancingTest Editor Hook] Progression advanced to requested level 40; current level 40, 4069 synthetic +1 EXP awards; this is not kill-earned EXP.
+
+Visual observation: existing level-choice UI opened and showed queued choices (Level 6 visible after initial choices). This demonstrates queue opening, not completion of the whole queue.
+
+Not verified: Level 28 E and Level 40 R card contents/availability or casts; processing all queued choices; timer pause/resume; kill-earned Level 40 pacing. Native UI automation stalled during repeated card clicks, so these remain Needs verification.
+
+No gameplay values, primary scenes, or prefabs were changed by this test. Boss behavior is out of scope and was not asserted.

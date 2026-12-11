@@ -1,0 +1,82 @@
+mode,path,branch,level,slot,skill,target_hp,moving,trial,cast,hits,critical_hits,damage,area_damage,area_victims,elapsed_s,cooldown_s,hp_before,hp_after,move_min,frozen,chilled,displacement,notes
+baseline,Melee,Assassin,15,Q,Ám Bộ Trảm,50,false,1,true,0,0,0,0,0,4.004,5,180,180,1,false,false,0,survived
+baseline,Melee,Assassin,15,Q,Ám Bộ Trảm,50,false,2,true,0,0,0,0,0,4.004,5,180,180,1,false,false,0,survived
+baseline,Melee,Assassin,15,Q,Ám Bộ Trảm,50,true,1,true,4,0,50,150,3,4.002,5,180,200,1,false,false,0,survived
+baseline,Melee,Assassin,15,Q,Ám Bộ Trảm,50,true,2,true,4,0,50,150,3,4.003,5,180,200,1,false,false,0,survived
+baseline,Melee,Assassin,15,Q,Ám Bộ Trảm,100,false,1,true,0,0,0,0,0,4,5,180,180,1,false,false,0,survived
+baseline,Melee,Assassin,15,Q,Ám Bộ Trảm,100,false,2,true,0,0,0,0,0,4.001,5,180,180,1,false,false,0,survived
+baseline,Melee,Assassin,15,Q,Ám Bộ Trảm,100,true,1,true,7,0,100,300,3,4.001,5,180,200,1,false,false,4.248,killed
+baseline,Melee,Assassin,15,Q,Ám Bộ Trảm,100,true,2,true,7,0,100,300,3,4.002,5,180,200,1,false,false,4.248,killed
+baseline,Melee,Assassin,28,E,Tàng Ảnh,50,false,1,true,0,0,0,0,0,4.003,5,270,270,1,false,false,0,survived
+baseline,Melee,Assassin,28,E,Tàng Ảnh,50,false,2,true,0,0,0,0,0,4.001,5,270,270,1,false,false,0,survived
+baseline,Melee,Assassin,28,E,Tàng Ảnh,50,true,1,true,2,0,50,150,3,4.004,5,270,290,1,false,false,0,survived
+baseline,Melee,Assassin,28,E,Tàng Ảnh,50,true,2,true,2,0,50,150,3,4,5,270,290,1,false,false,0,survived
+baseline,Melee,Assassin,28,E,Tàng Ảnh,100,false,1,true,0,0,0,0,0,4.003,5,270,270,1,false,false,0,survived
+baseline,Melee,Assassin,28,E,Tàng Ảnh,100,false,2,true,0,0,0,0,0,4.001,5,270,270,1,false,false,0,survived
+baseline,Melee,Assassin,28,E,Tàng Ảnh,100,true,1,true,4,0,100,300,3,4.003,5,270,290,1,false,false,5.848,killed
+baseline,Melee,Assassin,28,E,Tàng Ảnh,100,true,2,true,4,0,100,300,3,4.003,5,270,290,1,false,false,5.848,killed
+baseline,Melee,Assassin,40,R,Thiên Vẫn Trảm,50,false,1,true,1,0,50,150,3,6.002,12,360,380,1,false,false,0,survived
+baseline,Melee,Assassin,40,R,Thiên Vẫn Trảm,50,false,2,true,1,0,50,150,3,6.001,12,360,380,1,false,false,0,survived
+baseline,Melee,Assassin,40,R,Thiên Vẫn Trảm,50,true,1,true,1,0,50,150,3,6.002,12,360,380,1,false,false,0,survived
+baseline,Melee,Assassin,40,R,Thiên Vẫn Trảm,50,true,2,true,1,0,50,150,3,6.001,12,360,380,1,false,false,0,survived
+baseline,Melee,Assassin,40,R,Thiên Vẫn Trảm,100,false,1,true,1,0,100,300,3,6.002,12,360,380,1,false,false,0,survived
+baseline,Melee,Assassin,40,R,Thiên Vẫn Trảm,100,false,2,true,1,0,100,300,3,6.001,12,360,380,1,false,false,0,survived
+baseline,Melee,Assassin,40,R,Thiên Vẫn Trảm,100,true,1,true,1,0,100,300,3,6.001,12,360,380,1,false,false,0,survived
+baseline,Melee,Assassin,40,R,Thiên Vẫn Trảm,100,true,2,true,1,0,100,300,3,6.001,12,360,380,1,false,false,0,survived
+baseline,Melee,Assassin,50,Q,Ám Bộ Trảm,100,false,1,true,0,0,0,0,0,4.002,5,460,460,1,false,false,0,survived
+baseline,Melee,Assassin,50,E,Tàng Ảnh,100,false,1,true,0,0,0,0,0,4.002,5,460,460,1,false,false,0,survived
+baseline,Melee,Assassin,50,R,Thiên Vẫn Trảm,100,false,1,true,1,0,100,300,3,6.003,12,460,480,1,false,false,0,survived
+baseline,Melee,DaoWarrior,15,Q,Chấn Địa Trảm,50,false,1,true,4,0,50,148,3,4.002,5,180,200,1,false,false,0,killed
+baseline,Melee,DaoWarrior,15,Q,Chấn Địa Trảm,50,false,2,true,4,0,50,148,3,4,5,180,200,1,false,false,0,killed
+baseline,Melee,DaoWarrior,15,Q,Chấn Địa Trảm,50,true,1,true,3,0,50,150,3,4.001,5,180,200,1,false,false,0,survived
+baseline,Melee,DaoWarrior,15,Q,Chấn Địa Trảm,50,true,2,true,3,0,50,150,3,4.001,5,180,200,1,false,false,0,survived
+baseline,Melee,DaoWarrior,15,Q,Chấn Địa Trảm,100,false,1,true,6,0,96,192,3,4.003,5,180,200,1,false,false,0,survived
+baseline,Melee,DaoWarrior,15,Q,Chấn Địa Trảm,100,false,2,true,6,0,96,192,3,4.001,5,180,200,1,false,false,0,survived
+baseline,Melee,DaoWarrior,15,Q,Chấn Địa Trảm,100,true,1,true,6,0,100,300,3,4.003,5,180,200,1,false,false,1.1,killed
+baseline,Melee,DaoWarrior,15,Q,Chấn Địa Trảm,100,true,2,true,6,0,100,300,3,4.001,5,180,200,1,false,false,1.1,killed
+baseline,Melee,DaoWarrior,28,E,Bá Vương Đao Vực,50,false,1,true,1,0,50,150,3,4.001,5,270,290,1,false,false,0,survived
+baseline,Melee,DaoWarrior,28,E,Bá Vương Đao Vực,50,false,2,true,1,0,50,150,3,4.001,5,270,290,1,false,false,0,survived
+baseline,Melee,DaoWarrior,28,E,Bá Vương Đao Vực,50,true,1,true,1,0,50,150,3,4,5,270,290,1,false,false,0,survived
+baseline,Melee,DaoWarrior,28,E,Bá Vương Đao Vực,50,true,2,true,1,0,50,150,3,4.003,5,270,290,1,false,false,0,survived
+baseline,Melee,DaoWarrior,28,E,Bá Vương Đao Vực,100,false,1,true,2,0,100,300,3,4.004,5,270,290,1,false,false,0,survived
+baseline,Melee,DaoWarrior,28,E,Bá Vương Đao Vực,100,false,2,true,2,0,100,300,3,4,5,270,290,1,false,false,0,survived
+baseline,Melee,DaoWarrior,28,E,Bá Vương Đao Vực,100,true,1,true,2,0,100,300,3,4.001,5,270,290,1,false,false,0,survived
+baseline,Melee,DaoWarrior,28,E,Bá Vương Đao Vực,100,true,2,true,2,0,100,300,3,4.001,5,270,290,1,false,false,0,survived
+baseline,Melee,DaoWarrior,40,R,Thiên Vẫn Trảm,50,false,1,true,1,0,50,150,3,6.002,12,360,380,1,false,false,0,survived
+baseline,Melee,DaoWarrior,40,R,Thiên Vẫn Trảm,50,false,2,true,1,0,50,150,3,6.003,12,360,380,1,false,false,0,survived
+baseline,Melee,DaoWarrior,40,R,Thiên Vẫn Trảm,50,true,1,true,1,0,50,150,3,6.003,12,360,380,1,false,false,0,survived
+baseline,Melee,DaoWarrior,40,R,Thiên Vẫn Trảm,50,true,2,true,1,0,50,150,3,6.003,12,360,380,1,false,false,0,survived
+baseline,Melee,DaoWarrior,40,R,Thiên Vẫn Trảm,100,false,1,true,1,0,100,300,3,6.004,12,360,380,1,false,false,0,survived
+baseline,Melee,DaoWarrior,40,R,Thiên Vẫn Trảm,100,false,2,true,1,0,100,300,3,6.001,12,360,380,1,false,false,0,survived
+baseline,Melee,DaoWarrior,40,R,Thiên Vẫn Trảm,100,true,1,true,1,0,100,300,3,6.002,12,360,380,1,false,false,0,survived
+baseline,Melee,DaoWarrior,40,R,Thiên Vẫn Trảm,100,true,2,true,1,0,100,300,3,6.003,12,360,380,1,false,false,0,survived
+baseline,Melee,DaoWarrior,50,Q,Chấn Địa Trảm,100,false,1,true,3,0,100,300,3,4.004,5,460,480,1,false,false,0,survived
+baseline,Melee,DaoWarrior,50,E,Bá Vương Đao Vực,100,false,1,true,1,0,100,300,3,4.002,5,460,480,1,false,false,0,survived
+baseline,Melee,DaoWarrior,50,R,Thiên Vẫn Trảm,100,false,1,true,1,0,100,300,3,6.002,12,460,480,1,false,false,0,survived
+baseline,Melee,QiSwordsman,15,Q,Nguyệt Nha Trảm,50,false,1,true,4,0,50,82,2,4.002,5,180,192,1,false,false,0,survived
+baseline,Melee,QiSwordsman,15,Q,Nguyệt Nha Trảm,50,false,2,true,4,0,50,82,2,4.001,5,180,193,1,false,false,0,survived
+baseline,Melee,QiSwordsman,15,Q,Nguyệt Nha Trảm,50,true,1,true,0,0,0,0,0,4,5,180,180,1,false,false,1.1,survived
+baseline,Melee,QiSwordsman,15,Q,Nguyệt Nha Trảm,50,true,2,true,0,0,0,0,0,4.002,5,180,180,1,false,false,1.1,survived
+baseline,Melee,QiSwordsman,15,Q,Nguyệt Nha Trảm,100,false,1,true,6,0,96,96,1,4,5,180,194,1,false,false,0,survived
+baseline,Melee,QiSwordsman,15,Q,Nguyệt Nha Trảm,100,false,2,true,6,0,96,96,1,4.001,5,180,195,1,false,false,0,survived
+baseline,Melee,QiSwordsman,15,Q,Nguyệt Nha Trảm,100,true,1,true,0,0,0,0,0,4.003,5,180,180,1,false,false,1.1,survived
+baseline,Melee,QiSwordsman,15,Q,Nguyệt Nha Trảm,100,true,2,true,0,0,0,0,0,4.019,5,180,180,1,false,false,1.1,survived
+baseline,Melee,QiSwordsman,28,E,Thiên Kiếm Xuyên Tâm,50,false,1,true,2,0,50,127,3,4.002,5,270,290,1,false,false,0,survived
+baseline,Melee,QiSwordsman,28,E,Thiên Kiếm Xuyên Tâm,50,false,2,true,2,0,50,127,3,4.002,5,270,290,1,false,false,0,survived
+baseline,Melee,QiSwordsman,28,E,Thiên Kiếm Xuyên Tâm,50,true,1,true,0,0,0,0,0,4,5,270,270,1,false,false,1.1,survived
+baseline,Melee,QiSwordsman,28,E,Thiên Kiếm Xuyên Tâm,50,true,2,true,0,0,0,0,0,4,5,270,270,1,false,false,1.1,survived
+baseline,Melee,QiSwordsman,28,E,Thiên Kiếm Xuyên Tâm,100,false,1,true,4,0,100,127,2,4.003,5,270,290,1,false,false,0,killed
+baseline,Melee,QiSwordsman,28,E,Thiên Kiếm Xuyên Tâm,100,false,2,true,4,0,100,127,2,4.001,5,270,290,1,false,false,0,killed
+baseline,Melee,QiSwordsman,28,E,Thiên Kiếm Xuyên Tâm,100,true,1,true,0,0,0,0,0,4.003,5,270,270,1,false,false,1.1,survived
+baseline,Melee,QiSwordsman,28,E,Thiên Kiếm Xuyên Tâm,100,true,2,true,0,0,0,0,0,4.002,5,270,270,1,false,false,1.1,survived
+baseline,Melee,QiSwordsman,40,R,Thiên Vẫn Trảm,50,false,1,true,1,0,50,150,3,6.003,12,360,380,1,false,false,0,survived
+baseline,Melee,QiSwordsman,40,R,Thiên Vẫn Trảm,50,false,2,true,1,0,50,150,3,6.003,12,360,380,1,false,false,0,survived
+baseline,Melee,QiSwordsman,40,R,Thiên Vẫn Trảm,50,true,1,true,1,0,50,150,3,6.001,12,360,380,1,false,false,0,survived
+baseline,Melee,QiSwordsman,40,R,Thiên Vẫn Trảm,50,true,2,true,1,0,50,150,3,6,12,360,380,1,false,false,0,survived
+baseline,Melee,QiSwordsman,40,R,Thiên Vẫn Trảm,100,false,1,true,1,0,100,300,3,6.002,12,360,380,1,false,false,0,survived
+baseline,Melee,QiSwordsman,40,R,Thiên Vẫn Trảm,100,false,2,true,1,0,100,300,3,6.001,12,360,380,1,false,false,0,survived
+baseline,Melee,QiSwordsman,40,R,Thiên Vẫn Trảm,100,true,1,true,1,0,100,300,3,6.004,12,360,380,1,false,false,0,survived
+baseline,Melee,QiSwordsman,40,R,Thiên Vẫn Trảm,100,true,2,true,1,0,100,300,3,6.003,12,360,380,1,false,false,0,survived
+baseline,Melee,QiSwordsman,50,Q,Nguyệt Nha Trảm,100,false,1,true,3,0,100,196,2,4.002,5,460,480,1,false,false,0,survived
+baseline,Melee,QiSwordsman,50,E,Thiên Kiếm Xuyên Tâm,100,false,1,true,3,0,100,148,2,4.002,5,460,480,1,false,false,0,killed
+baseline,Melee,QiSwordsman,50,R,Thiên Vẫn Trảm,100,false,1,true,1,0,100,300,3,6.002,12,460,480,1,false,false,0,survived

@@ -1,0 +1,17 @@
+TASK-04 — live player rebind smoke
+Date: 2026-12-03
+Unity: 6000.3.25f1, Editor Edit Mode, BalancingTest open
+
+Result: PASS
+Unity Console:
+[Live Player Rebind] PASS: oldHealthIgnored=True, newHealthObserved=True, meleeAndRangedRetargeted=True, enemyStatsPreserved=True.
+
+Checks:
+- Rebound GameManager from a transient old PlayerHealth to a new PlayerHealth. Killing the old health did not end the round; killing the selected health did set GameOver.
+- Rebound EnemySpawner's player Transform and verified existing melee and ranged enemy controllers now target it.
+- Verified the already-spawned enemy remained at 42 Max HP and 7 EXP reward; rebind did not call ConfigureEnemy or reset wave stats.
+- Unity script refresh before execution: `Tundra build success` at Editor.log line 47994, no current compile error.
+
+Limits:
+- Edit Mode transient-object smoke only. Does not prove actor switching or combat in a live BalancingTest run; no Scene was saved.
+- Existing Console has an earlier separate MageRegression precondition exception because Magical.unity was not open; this smoke reported PASS.

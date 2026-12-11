@@ -6,8 +6,27 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: faefecd0266cafa41ae660dca43b45d4
+  - enabled: 1
+    path: Assets/Scenes/BalancingTest.unity
+    guid: 9c0850ca346cd7745a88c812b7c0cc30
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/GameScene.unity
+    guid: 643c88f1760a1424f8c00fa927fba3d5
+  - enabled: 1
+    path: Assets/Scenes/FruitSlice.unity
+    guid: 9aa5f060657c45d4886e5f189d97379f
+  - enabled: 1
+    path: Assets/Scenes/WindGates.unity
+    guid: fd91ae52f30549a3aeb9726c7b1a6fb4
+  - enabled: 1
+    path: Assets/Scenes/KnifeHit.unity
+    guid: ca9bbc6294959fc4fa19484147a0d10b
   m_configObjects:
+    com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

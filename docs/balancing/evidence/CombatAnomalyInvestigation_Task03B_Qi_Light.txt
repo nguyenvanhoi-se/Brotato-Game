@@ -1,0 +1,58 @@
+TASK-03B.02 / TASK-03B.03 — Play Mode evidence
+Date: 2026-12-03 (Asia/Saigon)
+Unity Editor: 6000.3.25f1
+Scene: Assets/Scenes/CombatBalanceTest.unity (isolated copy of Gameplay.unity)
+Method: Tools > Brotato > Combat Balance focused runner; each run entered and exited Play Mode.
+Console after completed focused runs: 0 errors, 0 warnings. Informational runner completion log present.
+
+QiSwordsman moving-target reproduction
+The older broad CSV reported 0/20 moving-target kills in each mode. In the corrected harness,
+EnemyController.SetTarget is assigned to the actor actually under test (MeleeController's swordsman
+Animator transform), rather than relying on the scene's serialized target (Player Transform fileID
+230617485 in CombatBalanceTest.unity). The melee preview combat actor is separate from that Player.
+No gameplay damage, speed, reach, hitbox, or animation values were changed.
+
+Evidence files:
+- CombatBalance_baseline_focused_QiSwordsman_moving_melee.csv: 20/20 kills, two trials for
+  levels 4/15/28/40/50, target HP 50/100, moving. TTK range 1.145–4.805 s.
+- CombatBalance_proposed_focused_QiSwordsman_moving_melee.csv: 20/20 kills under the same
+  matrix. TTK range 1.144–4.776 s.
+- Both files record Player HP/speed, enemy speed 2, starting distance and final distance.
+  Target final distance is 0 in all completed rows. Proposed-vs-baseline differences follow the
+  bonus-stat growth; no timeout remains after target mapping is corrected.
+
+Conclusion: the 20/20 anomaly was a test-runner target mapping error, not a demonstrated gameplay
+hitbox or animation-event failure. MeleeController.TryAutoBasic selects/aims at the nearest live
+practice target, then its sampled BasicWave/BladeHit path applies damage to EnemyHealth; this path
+does not use a Unity collider hitbox or an animation event. Corrected Play Mode evidence confirms
+the live moving target is reached and killed. No gameplay patch is indicated by this anomaly.
+
+Mage Light fixed-aim moving-target measurements
+The runner assigned EnemyController.SetTarget to MageCombat.transform. It disabled MageAim and
+used the default rightward aim, placing the Light point 7 units from Mage; no aim tracking or lead
+was simulated. All samples used a 100 HP target moving at serialized speed 2, with two trials at
+levels 4 and 15 per mode.
+
+Evidence files:
+- CombatBalance_baseline_focused_Light_moving_L4-15_HP100_light.csv
+- CombatBalance_proposed_focused_Light_moving_L4-15_HP100_light.csv
+- Baseline kills: level 4 0/2; level 15 1/2. Proposed: level 4 0/2; level 15 0/2.
+- Baseline observed total damage by row: 44, 66, 100 (killed), 96 (timeout).
+  Proposed: 40, 60, 84, 96 (all timeout).
+- Timeout rows reached end_distance 0 to the Mage actor, meaning the enemy left the fixed point
+  at 7 units. Source uses a 1.2-unit base Light radius, four pulses 0.25 s apart, and a 2.5 s
+  attack interval. The target crosses the initial area and then approaches the Mage; later casts
+  keep the original aim point because this harness holds aim fixed.
+
+Conclusion: this establishes a fixed-aim coverage limitation in the test condition, not a target
+selection failure or a damage-tick loss. It does not establish actual player-controlled hit rate:
+mouse tracking/leading, multiple targets, and a moving aim point were not simulated. Keep damage
+unchanged pending an aim-aware test. Small sample count (n=2 per level/mode) and the 18 s timeout
+limit the inference. The historical broad Light moving rows are not directly comparable because
+their enemy target was also not explicitly mapped to MageCombat.
+
+Interrupted evidence retained separately:
+- CombatBalance_baseline_focused_QiSwordsman_melee_INTERRUPTED.csv was started before the moving-only filter
+  was compiled, then stopped; it contains a runner failure row and is invalid for balance claims.
+- CombatBalance_baseline_skills.csv is an earlier incomplete/interrupted 74-row file; it is not
+  used as complete Q/E/R evidence.

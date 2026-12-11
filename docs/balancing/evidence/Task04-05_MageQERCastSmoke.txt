@@ -1,0 +1,19 @@
+TASK-04/05 integrated Mage Q/E/R Play Mode smoke
+Date: 2026-12-03
+Scene: Assets/Scenes/BalancingTest.unity
+Unity: 6000.3.25f1
+Branch: codex/task-04-05-exp-map-integration
+
+Setup:
+- Started BalancingTest and used the existing UI to choose Mage and Hỏa.
+- Advanced to Level 40 using the Editor-only synthetic EXP command and completed the existing choice queue. XP/choices in this setup were synthetic, not kill-earned.
+- Unity Editor compiled the new Editor-only smoke hook successfully (`Tundra build success`, Editor.log).
+
+Play Mode result:
+`[Mage QER Cast Smoke] PASS; Q=True; QCooldown=5.00; E=True; ECooldown=5.00; R=True; RRemaining=11.49; orbCharging=False; invoked existing integrated TryCast path in Play Mode; synthetic XP/choices are not kill-earned.`
+
+Interpretation and limits:
+- The selected Mage/Hỏa Q, E, and R each passed through the existing `CharacterProgressionTest.TryCast` route in Play Mode and returned accepted; each starter reported a 5-second cooldown, and the ultimate had 11.49 seconds remaining 0.5 seconds after invocation.
+- The GameView also showed the selected effects and HUD cooldowns. This is one Mage/Hỏa selection, not all Mage elements or Gun/Melee branches.
+- The harness invoked the shared `TryCast` method directly. Keyboard input mapping itself, measured target damage/healing/control, cooldown completion, and combat balance remain **Needs verification**.
+- No gameplay script, Scene, Prefab, or combat stat was modified. BalancingTest stopped without saving.

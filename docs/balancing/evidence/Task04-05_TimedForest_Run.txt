@@ -1,0 +1,16 @@
+TASK-05 real-time Forest phase smoke — 2026-12-03
+Unity Editor 6000.3.25f1; BalancingTest Play Mode; no scene edits.
+
+Runner started Play Mode from Edit Mode, disabled Player incoming damage only for the test run, and observed the real WaveManager.Update timer. It did not call AdvanceMapPhase or set RemainingTime.
+
+Observed runtime logs:
+- [Timed Farm Smoke] Started: quan sát timer Play Mode thật trong ba pha Forest; Player tạm miễn sát thương để không kết thúc lượt sớm.
+- [Telemetry] map=Forest phase=1 spawnAttempts=4 spawned=4 kills=0 alive=5 capBlocked=12 mapElapsed=40.0s phaseRemaining=0.0s levelStart=1 unlocksQ=False unlocksE=False unlocksR=False level=1 xp=0 playerHP=100/100.
+- [Telemetry] map=Forest phase=2 spawnAttempts=6 spawned=6 kills=0 alive=7 capBlocked=33 mapElapsed=80.0s phaseRemaining=0.0s levelStart=1 unlocksQ=False unlocksE=False unlocksR=False level=1 xp=0 playerHP=100/100.
+- [Telemetry] map=Forest phase=3 spawnAttempts=7 spawned=7 kills=0 alive=8 capBlocked=59 mapElapsed=120.0s phaseRemaining=0.0s levelStart=1 unlocksQ=False unlocksE=False unlocksR=False level=1 xp=0 playerHP=100/100.
+- [MapFlow] Moon · Farm 1 bắt đầu; duration=40s cap=7 interval=1.8s.
+- [Timed Farm Smoke] PASS: Forest phase elapsed=40.0/40.0/40.0s; transitioned to Moon farm 1.
+
+Interpretation and limits:
+- Confirms three real 40-second timers, Forest-to-Moon transition, per-phase spawn caps and runtime counters. Spawn schedules blocked by cap are recorded (12/33/59); successful spawn totals were 4/6/7. The run was unattended with no aim/movement input; no enemies were killed, so XP/level target and combat clearing were not tested. Player damage was temporarily disabled only to allow timers to complete.
+- This does not verify Moon/Inferno/Tundra full farm timing, the eight-minute farm or Boss phases. The Boss smoke remains blocked on combat prefab.

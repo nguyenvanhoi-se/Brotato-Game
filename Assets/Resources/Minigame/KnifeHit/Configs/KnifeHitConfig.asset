@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42f0aa7960cb4d2f925db25b68d1c102, type: 3}
+  m_Name: KnifeHitConfig
+  m_EditorClassIdentifier: Assembly-CSharp::MiniGames.KnifeHit.KnifeHitConfig
+  requiredKnifeCount: 8
+  initialEmbeddedKnifeCount: 2
+  rotationSpeedDegreesPerSecond: 90
+  projectileSpeed: 15
+  throwCooldown: 0.2
+  targetRadius: 1.28
+  collisionAngleThreshold: 0.12
+  collisionDistancePadding: 0.01
+  collisionSweepStepDistance: 0.01
+  knifeEmbedDepth: 0.1
+  embeddedKnifeScale: 0.45

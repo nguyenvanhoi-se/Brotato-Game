@@ -1,0 +1,13 @@
+mode,path,branch,level,slot,skill,target_hp,moving,trial,cast,hits,critical_hits,damage,area_damage,area_victims,elapsed_s,cooldown_s,hp_before,hp_after,move_min,frozen,chilled,displacement,notes
+baseline,Gun,Shotgun,40,R,Mưa thiên thạch,100,false,1,true,1,1,100,300,3,6.001,5,380,380,1,false,false,0,survived
+baseline,Gun,Shotgun,40,R,Mưa thiên thạch,100,false,2,true,1,0,100,300,3,6.001,5,380,380,1,false,false,0,survived
+baseline,Gun,Shotgun,40,R,Lồng đạn Hexcore,100,false,1,true,1,1,100,300,3,6.009,5,380,380,1,false,false,0,survived
+baseline,Gun,Shotgun,40,R,Lồng đạn Hexcore,100,false,2,true,1,0,100,300,3,6.009,5,380,380,1,false,false,0,survived
+baseline,Gun,SMG,40,R,Mưa thiên thạch,100,false,1,true,1,1,100,300,3,6.008,5,380,380,1,false,false,0,survived
+baseline,Gun,SMG,40,R,Mưa thiên thạch,100,false,2,true,1,1,100,300,3,6.008,5,380,380,1,false,false,0,survived
+baseline,Gun,SMG,40,R,Lồng đạn Hexcore,100,false,1,true,1,1,100,300,3,6.006,5,380,380,1,false,false,0,survived
+baseline,Gun,SMG,40,R,Lồng đạn Hexcore,100,false,2,true,1,1,100,300,3,6.008,5,380,380,1,false,false,0,survived
+baseline,Gun,Rocket,40,R,Mưa thiên thạch,100,false,1,true,1,1,100,300,3,6.006,5,380,380,1,false,false,0,survived
+baseline,Gun,Rocket,40,R,Mưa thiên thạch,100,false,2,true,1,1,100,300,3,6.002,5,380,380,1,false,false,0,survived
+baseline,Gun,Rocket,40,R,Lồng đạn Hexcore,100,false,1,true,1,1,100,300,3,6.003,5,380,380,1,false,false,0,survived
+baseline,Gun,Rocket,40,R,Lồng đạn Hexcore,100,false,2,true,1,0,100,300,3,6.001,5,380,380,1,false,false,0,survived

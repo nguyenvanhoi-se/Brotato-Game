@@ -1,0 +1,13 @@
+TASK-04 Mage map persistence through WaveManager.Update
+Date: 2026-12-03
+Unity: 6000.3.25f1
+Scene: BalancingTest, Play Mode
+
+Procedure: an Editor-only hook selected Mage/Hỏa through the existing Level 4 choices using synthetic XP. It then queued three synthetic Input System N key-down events. Each was passed to the existing WaveManager.Update handler; the N shortcut sets the current farm timer to zero, after which the regular phase-advance logic runs. No direct call to AdvanceMapPhase was used.
+
+Observed result (Editor.log line 69110):
+[Map Progression Persistence Smoke] PASS; map=1:Moon; phase=1; actorX=0->35; mapCenterX=35; actorMoved=True; levelXp=4/0->4/0; mageMultiplier=1.2; progressionPreserved=True; level-4 setup XP and N key events were synthetic; phase transitions ran through WaveManager.Update.
+
+Compile: `*** Tundra build success (1.56 seconds), 5 items updated, 1709 evaluated` (Editor.log line 68645). Unity Console displayed the smoke PASS, zero errors, and one overall warning not attributed to this result. Play Mode was stopped and BalancingTest was not saved.
+
+Scope and limits: this verifies WaveManager.Update's phase-end transition path, selected Mage relocation to Moon, and Level/EXP/XP-multiplier retention. Phase advancement was accelerated through synthetic N events; it does not establish natural 40-second timer expiry with a selected class, kill-earned Level 4 selection, combat survival, or a Boss result.
