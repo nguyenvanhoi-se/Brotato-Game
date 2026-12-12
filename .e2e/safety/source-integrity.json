@@ -1,0 +1,14 @@
+{
+  "classes": {
+    "WaveSettings": 1,
+    "PlayerHealth": 1,
+    "PlayerController": 1
+  },
+  "duplicate_guids": {},
+  "player_hashes": {
+    "PlayerHealth": "3fc34a08c731562b1d08cdc5515d0f596135676bbe44b61bc06185c52f7fbe15",
+    "PlayerController": "efdfec005f48ffc74a10017f15fa6e23fa1c9dab53edc589764c6d9e091b6f5f"
+  },
+  "wave_source_exact": true,
+  "branch": "20_10"
+}

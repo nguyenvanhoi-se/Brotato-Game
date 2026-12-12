@@ -1,16 +1,23 @@
-# Thư mục tạm và thư mục rác của Unity (Rất nặng, không được đẩy lên Git)
+# Unity-generated folders
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
+/[Bb]uild/
 /[Bb]uilds/
 /[Ll]ogs/
-/[Uu]serSettings/
+/[Uu]ser[Ss]ettings/
 /[Mm]emoryCaptures/
+/[Rr]ecordings/
 
-# File do Visual Studio / Rider / VS Code tự sinh ra
+# IDE and editor files
+/.vs/
+/.vscode/
+/.idea/
+/.consulo/
 *.csproj
 *.unityproj
 *.sln
+*.slnx
 *.suo
 *.tmp
 *.user
@@ -18,16 +25,47 @@
 *.pidb
 *.booproj
 *.svd
-*.pdb
 *.opendb
 *.VC.db
-.vscode/
 
-# File rác hệ điều hành
+# Generated debug files
+*.pdb
+*.mdb
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+
+# Build outputs and exported packages
+*.apk
+*.aab
+*.app
+*.unitypackage
+crashlytics-build.properties
+
+# Operating-system files
 .DS_Store
 Thumbs.db
+Desktop.ini
 
-# E2E dependencies, isolated Unity clones, builds and volatile evidence
-/.e2e/
-__pycache__/
-.pytest_cache/
+# Nguồn bên thứ ba dùng cho bản thử cục bộ
+/demos/brotato-audio/local-approved/
+
+# E2E generated data
+/.e2e/projects/
+/.e2e/reports/
+
+# Unity generated folders
+/Library/
+/Temp/
+/Logs/
+/obj/
+/.vs/
+/UserSettings/
+/Build/
+/Builds/
+
+# Generated IDE files
+*.csproj
+*.sln
+*.slnx

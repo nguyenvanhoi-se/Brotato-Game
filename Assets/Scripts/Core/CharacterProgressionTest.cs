@@ -13,13 +13,15 @@ public sealed class CharacterProgressionTest : MonoBehaviour
         internal readonly int Choice;
         internal readonly string Name, Detail;
         internal readonly int Icon;
+        internal readonly Texture2D Artwork;
 
-        internal Card(int choice, string name, string detail = "", int icon = -1)
+        internal Card(int choice, string name, string detail = "", int icon = -1, Texture2D artwork = null)
         {
             Choice = choice;
             Name = name;
             Detail = detail;
             Icon = icon;
+            Artwork = artwork;
         }
     }
 
@@ -71,6 +73,7 @@ public sealed class CharacterProgressionTest : MonoBehaviour
     private Transform liveTargetRoot, meleeTarget;
     private float? resetTargetsAt;
     private Texture2D icons;
+    private readonly Dictionary<string, Texture2D> meleeCardIcons = new Dictionary<string, Texture2D>();
     private readonly List<Card> cards = new List<Card>(4);
     private readonly int[] skills = { -1, -1, -1 };
     private readonly string[] skillNames = { "Chưa mở", "Chưa mở", "Chưa mở" };
@@ -842,7 +845,7 @@ public sealed class CharacterProgressionTest : MonoBehaviour
                 }
             if (stage == Stage.Passive)
                 detail = $"Bậc {passiveRanks[card.Choice] + 1}\n{detail}";
-            cards[i] = new Card(card.Choice, card.Name, detail, card.Icon);
+            cards[i] = new Card(card.Choice, card.Name, detail, card.Icon, card.Artwork);
         }
     }
 
@@ -916,13 +919,28 @@ public sealed class CharacterProgressionTest : MonoBehaviour
 
     private void FillMeleeCards()
     {
-        if (stage == Stage.Branch) { AddCards(MeleeBranches.Length, i => MeleeBranches[i]); return; }
+        if (stage == Stage.Branch)
+        {
+            for (int i = 0; i < MeleeBranches.Length; i++) AddMeleeCard(i, MeleeBranches[i]);
+            return;
+        }
         int slot = stage == Stage.Passive ? -1 : (int)stage - (int)Stage.FirstCore;
-        AddCards(3, i =>
+        for (int i = 0; i < 3; i++)
         {
             string namedSlot = melee.IntegratedSkillDisplayName(slot, i);
-            return namedSlot[(namedSlot.IndexOf('·') + 1)..].Trim();
-        });
+            AddMeleeCard(i, namedSlot[(namedSlot.IndexOf('·') + 1)..].Trim());
+        }
+    }
+
+    private void AddMeleeCard(int choice, string name)
+    {
+        string key = name.Normalize();
+        if (!meleeCardIcons.TryGetValue(key, out Texture2D artwork))
+        {
+            artwork = Resources.Load<Texture2D>("MeleeSelectionIcons/" + key);
+            meleeCardIcons.Add(key, artwork);
+        }
+        cards.Add(new Card(choice, name, artwork: artwork));
     }
 
     private void FillMageCards()
@@ -981,7 +999,7 @@ public sealed class CharacterProgressionTest : MonoBehaviour
     {
         if (liveRunMode && liveGameManager != null && liveGameManager.MinigameOpen) return;
         if (liveRunMode && liveGameManager != null &&
-            liveGameManager.State is GameManager.GameState.MapClear or GameManager.GameState.Victory) return;
+            liveGameManager.State is GameManager.GameState.MapClear or GameManager.GameState.Victory or GameManager.GameState.GameOver) return;
         title ??= Style(GUI.skin.label, 24, FontStyle.Bold);
         label ??= Style(GUI.skin.label, 15, FontStyle.Normal);
         button ??= Style(GUI.skin.button, 14, FontStyle.Bold);
@@ -1176,13 +1194,20 @@ public sealed class CharacterProgressionTest : MonoBehaviour
             Fill(rect, new Color(.10f, .14f, .23f));
             Fill(new Rect(rect.x, rect.y, rect.width, 3), new Color(.20f, .67f, .80f));
             float iconSize = Mathf.Min(62f, cardHeight * .32f);
-            if (icons != null && card.Icon >= 0)
+            float textTop = card.Icon >= 0 ? rect.y + iconSize + 9f : rect.y + 12f;
+            if (card.Artwork != null)
+            {
+                if (stage == Stage.Branch) iconSize = Mathf.Min(104f, cardHeight * .43f, cardWidth - 20f);
+                var icon = new Rect(rect.center.x - iconSize * .5f, rect.y + 11f, iconSize, iconSize);
+                GUI.DrawTexture(icon, card.Artwork, ScaleMode.ScaleToFit);
+                textTop = icon.yMax + 3f;
+            }
+            else if (icons != null && card.Icon >= 0)
             {
                 var icon = new Rect(rect.center.x - iconSize * .5f, rect.y + 11f, iconSize, iconSize);
                 var uv = new Rect((card.Icon % 4) / 4f, 1f - (card.Icon / 4 + 1) / 8f, .25f, .125f);
                 GUI.DrawTextureWithTexCoords(icon, icons, uv);
             }
-            float textTop = card.Icon >= 0 ? rect.y + iconSize + 9f : rect.y + 12f;
             float textHeight = rect.yMax - textTop - 49f;
             string content = string.IsNullOrEmpty(card.Detail) ? card.Name : card.Name + "\n" + card.Detail;
             GUI.Label(new Rect(rect.x + 8, textTop, rect.width - 16, textHeight), content, label);

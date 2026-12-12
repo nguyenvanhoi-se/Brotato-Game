@@ -1,5 +1,10 @@
 # Current project state
 
+## Icon thẻ Cận chiến · 2026-12-12
+
+- Bốn lượt chọn Bị động, Lõi 1 (Q), Lõi 2 (E) và Chiêu cuối (R) dùng 24 ảnh kỹ năng từ ZIP. Bước chọn chuyên nhánh có ảnh Sát thủ, Đao sĩ và Kiếm khí. Icon lấy theo tên hiển thị của kỹ năng trong catalog, kể cả hai kỹ năng đổi tên ở Rev2. [Tài nguyên Unity](../Assets/Prefabs/Player/Melee/Resources/MeleeSelectionIcons)
+- Roslyn biên dịch runtime thành công. Đã đối chiếu 24 tên kỹ năng và ba ảnh nhánh với tài nguyên đầu vào. **Needs verification** Kiểm tra bố cục trong Game View khi project chính hết khóa Unity.
+
 ## Cung thủ và Băng đạn cộng hưởng
 
 - Cung thủ BalancingTest có capsule đứng sát thân. Collider dài và hình mũi tên xoay chung theo hướng bắn. Các prefab đạn cũ và BalancingTest đều dùng collider mỏng theo thân tên.
@@ -7,7 +12,12 @@
 
 ## Sảnh, điểm lưu và lịch sử BalancingTest
 
-- Canvas sảnh dùng hệ số theo độ phân giải vùng 16:9 và căn pixel. Nút sảnh dùng chữ UI thay ảnh chữ. Các cửa sổ dùng chung thiết lập font.
+- Sảnh mở từ `BalancingTest` dùng lại sáu mặt nút gốc của Concept B. Nút Lịch sử chơi có mặt vát và biểu tượng đồng hồ cùng bộ. Chơi tiếp hiển thị tên bản đồ khi có điểm lưu. Các nút có phản hồi rê chuột, chọn bằng bàn phím và nhấn, cùng tùy chọn giảm chuyển động của sảnh.
+- Màn tải vào BalancingTest dùng tranh Concept B toàn khung, ảnh bản đồ đích và thanh tiến độ lấy từ thao tác tải scene của Unity. Bắt đầu hiện HÀNH TRÌNH MỚI và Forest. Chơi tiếp hiện CHƠI TIẾP và bản đồ trong điểm lưu.
+- Game Over, Qua màn và Chiến thắng trong BalancingTest dùng chung nền Concept B toàn khung. Qua màn hiển thị ảnh bản đồ kế tiếp. Các nút dùng chuột hoặc bàn phím để chơi lại, tiếp tục hoặc về sảnh theo từng kết quả.
+- Giao diện kết quả đã qua biên dịch Roslyn và kiểm tra tài nguyên, thứ tự bốn bản đồ, vùng bấm. **Needs verification** Luồng chuyển map và thao tác nút trong Play Mode.
+- Màn tải đã qua biên dịch Roslyn và kiểm tra tài nguyên bốn bản đồ. **Needs verification** Game View và tiến độ thực tế vì Unity batch thoát khi kết nối dịch vụ giấy phép bị từ chối.
+- Roslyn đã biên dịch runtime. Đã kiểm tra kích thước ảnh và vùng bấm của bảy nút trong khung 1920×1080. **Needs verification** Game View và thao tác Lịch sử chơi trong Play Mode vì Unity batch dừng ở bước khởi tạo giấy phép.
 - Tự lưu ở đầu Forest và khi hoàn thành từng map. Chơi tiếp khôi phục ở đầu map lưu với cấp, EXP, các lựa chọn nâng cấp, vàng và thứ tự minigame. Máu được hồi đầy như khi qua map; trạng thái quái, chìa và các lượt minigame của phần map đang dở bắt đầu lại.
 - Lịch sử cục bộ giữ 30 lượt kết thúc gần nhất, gồm thắng, thua hoặc bỏ dở khi xác nhận bắt đầu mới. Đã kiểm tra vòng lưu/đọc và giới hạn lịch sử ngoài Unity. Game View và tiếp tục nguyên lượt còn cần kiểm tra trực tiếp.
 

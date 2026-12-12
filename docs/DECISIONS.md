@@ -17,7 +17,9 @@
 ## MainMenu Unity · Concept B
 
 - Dùng tranh, logo và mặt nút đã duyệt từ demo B. Các thao tác dùng uGUI và Input System của dự án. Nhân vật, quái và ảnh bản đồ của Guide lấy từ tài nguyên đã kiểm tra trong bản demo.
-- Nối luồng Bắt đầu vào Forest qua GameScene. Giữ Chơi tiếp ở trạng thái khóa và dùng dữ liệu minh họa cho bộ sưu tập trong vòng duyệt scene.
+- Bắt đầu vào Forest qua BalancingTest. Chơi tiếp dùng mặt nút khóa hoặc mặt nút có tên bản đồ theo điểm lưu. Lịch sử chơi là nút phụ cùng phong cách Concept B, đặt ngay trên hàng nút chính.
+- Bắt đầu và Chơi tiếp dùng chung màn tải toàn khung Concept B. Tiêu đề theo thao tác và ảnh dùng bản đồ đích. Thanh tiến độ lấy từ tải bất đồng bộ của Unity, hiển thị trạng thái vào chiến trường trước khi kích hoạt scene.
+- Ba kết quả của BalancingTest dùng chung bố cục Concept B với tiêu đề, màu nhấn và hành động theo trạng thái. Qua màn lấy ảnh bản đồ kế tiếp theo thứ tự trong scene. Game Over và Chiến thắng dùng ảnh bản đồ vừa chơi.
 
 ## HEXCORE · Đòn bay sau phản hồi Rev2
 

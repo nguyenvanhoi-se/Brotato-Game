@@ -68,7 +68,8 @@ public class WaveManager : MonoBehaviour
 
     public bool UsesMapPhases => useMapPhases;
     internal bool UsesMapClearScreen => runMusic != null;
-    internal string ClearedMapName => mapManager?.CurrentSettings?.biomeName;
+    internal string CurrentBiomeName => mapManager?.CurrentSettings?.biomeName;
+    internal string NextBiomeName => mapManager?.SettingsAt(CurrentMapNumber)?.biomeName;
     public string StageLabel
     {
         get

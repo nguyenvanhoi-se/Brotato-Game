@@ -2,7 +2,6 @@ using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(AudioSource))]
@@ -24,7 +23,10 @@ public sealed partial class MainMenuController : MonoBehaviour
     private RectTransform frame, art, modal, window;
     private RawImage[] streaks;
     private RectTransform[] streakRects;
-    private Button[] homeButtons;
+    private MainMenuHomeButton[] homeButtons;
+    private RawImage resumeArtwork;
+    private Text resumeStatus;
+    private Texture2D resumeLocked, resumeAvailable;
     private CanvasScaler scaler;
     private Font font;
     private AudioSource music;
@@ -72,9 +74,10 @@ public sealed partial class MainMenuController : MonoBehaviour
     private void Update()
     {
         if (lastScreen.x != Screen.width || lastScreen.y != Screen.height) ScaleFrame();
+        if (loading) return;
         UpdateBackdrop();
         AnimatePortrait();
-        if (!loading && Keyboard.current?.escapeKey.wasPressedThisFrame == true)
+        if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
         {
             if (modal != null) CloseWindow();
             else OpenExit();
@@ -107,23 +110,62 @@ public sealed partial class MainMenuController : MonoBehaviour
         var home = Read<HomeLayout>("Home/Layout");
         var labels = new[] { "Bắt đầu", "Chơi tiếp", "Chọn màn", "Hướng dẫn", "Cài đặt", "Thoát" };
         var actions = new Action[] { OpenStart, OpenContinue, () => OpenStages(0), OpenGuide, OpenSettings, OpenExit };
-        homeButtons = new Button[labels.Length + 1];
+        homeButtons = new MainMenuHomeButton[labels.Length + 1];
         var logo = home.items[0];
         Picture(frame, "Logo BROTATO 2D", "Home/" + logo.name, logo.x, logo.y, logo.width, logo.height);
         for (int i = 0; i < labels.Length; i++)
         {
             var item = home.items[i + 1];
-            homeButtons[i] = Control(frame, labels[i], item.x, 929, item.width, 82, actions[i], i == 0);
+            homeButtons[i] = HomeCommand(labels[i], item, actions[i]);
         }
-        homeButtons[6] = Control(frame, "Lịch sử chơi", 1500, 840, 342, 64, () => OpenHistory(0));
+        resumeArtwork = (RawImage)homeButtons[1].targetGraphic;
+        resumeLocked = (Texture2D)resumeArtwork.texture;
+        resumeAvailable = Resources.Load<Texture2D>(Root + "Home/continue-ready");
+        resumeStatus = Label(resumeArtwork.transform, "", 21, 101, 50, 183, 31, Ink, true, TextAnchor.MiddleLeft);
+
+        var history = new HomeItem { name = "history", x = 1580, y = 847, width = 262, height = 68 };
+        homeButtons[6] = HomeCommand("Lịch sử chơi", history, () => OpenHistory(0));
+        Label(homeButtons[6].targetGraphic.transform, "Lịch sử chơi", 28, 63, 0, 180, 62, Ink, true, TextAnchor.MiddleLeft);
         RefreshHomeButtons();
+    }
+
+    private MainMenuHomeButton HomeCommand(string label, HomeItem item, Action action)
+    {
+        var hitArea = Box(frame, label, item.x, item.y, item.width, item.height, Color.clear);
+        hitArea.raycastTarget = true;
+        var face = Picture(hitArea.transform, "Mặt nút", "Home/" + item.name, 0, 0, item.width, item.height);
+        face.rectTransform.anchorMin = face.rectTransform.anchorMax = face.rectTransform.pivot = new Vector2(.5f, .5f);
+        face.rectTransform.anchoredPosition = Vector2.zero;
+        var button = hitArea.gameObject.AddComponent<MainMenuHomeButton>();
+        BindButton(button, face, action, Color.white);
+        var colors = button.colors;
+        colors.highlightedColor = Color.white;
+        colors.selectedColor = Color.white;
+        colors.disabledColor = new Color(.76f, .76f, .76f);
+        colors.colorMultiplier = 1.15f;
+        colors.normalColor = new Color(.87f, .87f, .87f);
+        button.colors = colors;
+        var focusOutline = face.gameObject.AddComponent<Outline>();
+        focusOutline.effectColor = new Color(1f, .85f, .54f, .9f);
+        focusOutline.effectDistance = new Vector2(2, -2);
+        focusOutline.enabled = false;
+        button.FocusOutline = focusOutline;
+        button.MotionEnabled = motionEnabled;
+        return button;
     }
 
     private void RefreshHomeButtons()
     {
-        bool saved = BalancingRunSave.Checkpoint() != null;
+        var checkpoint = BalancingRunSave.Checkpoint();
+        bool saved = checkpoint != null;
+        resumeArtwork.texture = saved ? resumeAvailable : resumeLocked;
+        resumeStatus.gameObject.SetActive(saved);
+        if (saved) resumeStatus.text = BalancingRunSave.MapName(checkpoint.map) + " · Đầu bản đồ";
         for (int i = 0; i < homeButtons.Length; i++)
+        {
             homeButtons[i].interactable = i != 1 || saved;
+            homeButtons[i].MotionEnabled = motionEnabled;
+        }
         var order = new System.Collections.Generic.List<Button>(homeButtons);
         if (!saved) order.Remove(homeButtons[1]);
         for (int i = 0; i < order.Count; i++)
@@ -280,14 +322,13 @@ public sealed partial class MainMenuController : MonoBehaviour
             Label(window, "Scene đích cần có trong Scene List của Build Profiles.", 24, 45, 116, 685, 74, Ink);
             return;
         }
-        if (resume && BalancingRunSave.Checkpoint() == null) return;
+        var checkpoint = resume ? BalancingRunSave.Checkpoint() : null;
+        if (resume && checkpoint == null) return;
         if (!resume) BalancingRunSave.Abandon();
         BalancingRunSave.ResumeRequested = resume;
-        OpenWindow("Đang tải", 685, 250);
-        Label(window, resume ? "Đang mở điểm lưu" : "Bắt đầu hành trình", 27, 45, 115, 590, 55, Ink);
         loading = true;
         Time.timeScale = 1f;
-        SceneManager.LoadSceneAsync(gameplayScene);
+        StartCoroutine(LoadWithConceptBScreen(resume, BalancingRunSave.MapName(checkpoint?.map ?? 0)));
     }
 
     private void OpenWindow(string heading, float width, float height)
@@ -331,7 +372,7 @@ public sealed partial class MainMenuController : MonoBehaviour
 
     private static T Read<T>(string path) => JsonUtility.FromJson<T>(Resources.Load<TextAsset>(Root + path).text);
 
-    private static RectTransform Rect(string name, Transform parent, float x, float y, float w, float h)
+    internal static RectTransform Rect(string name, Transform parent, float x, float y, float w, float h)
     {
         var rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
         rect.SetParent(parent, false);
@@ -341,7 +382,7 @@ public sealed partial class MainMenuController : MonoBehaviour
         return rect;
     }
 
-    private static Image Box(Transform parent, string name, float x, float y, float w, float h, Color color)
+    internal static Image Box(Transform parent, string name, float x, float y, float w, float h, Color color)
     {
         var image = Rect(name, parent, x, y, w, h).gameObject.AddComponent<Image>();
         image.color = color;
@@ -349,7 +390,7 @@ public sealed partial class MainMenuController : MonoBehaviour
         return image;
     }
 
-    private static RawImage Picture(Transform parent, string name, string path, float x, float y, float w, float h)
+    internal static RawImage Picture(Transform parent, string name, string path, float x, float y, float w, float h)
     {
         var image = Rect(name, parent, x, y, w, h).gameObject.AddComponent<RawImage>();
         if (path != null) image.texture = Resources.Load<Texture2D>(Root + path);
@@ -383,6 +424,12 @@ public sealed partial class MainMenuController : MonoBehaviour
     private Button AttachButton(Graphic graphic, Action click, Color normal)
     {
         var button = graphic.gameObject.AddComponent<Button>();
+        BindButton(button, graphic, click, normal);
+        return button;
+    }
+
+    private void BindButton(Button button, Graphic graphic, Action click, Color normal)
+    {
         button.targetGraphic = graphic;
         button.interactable = click != null;
         button.colors = new ColorBlock
@@ -396,6 +443,5 @@ public sealed partial class MainMenuController : MonoBehaviour
             if (!music.mute && confirmSound != null) music.PlayOneShot(confirmSound, .8f);
             click();
         });
-        return button;
     }
 }

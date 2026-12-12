@@ -1,0 +1,32 @@
+{
+  "validation": "PASS",
+  "installed_files": 78,
+  "local_links_checked": 154,
+  "missing_links": [],
+  "template_placeholder_links": 28,
+  "existing_files_preserved": 150,
+  "unexpected_changes": [],
+  "discovered_skills": [
+    {
+      "name": "brotato-game",
+      "path": ".agents/skills/brotato-game/SKILL.md"
+    },
+    {
+      "name": "documentation-specialist",
+      "path": ".agents/skills/documentation-specialist/SKILL.md"
+    },
+    {
+      "name": "unity-e2e-testing",
+      "path": ".agents/skills/unity-e2e-testing/SKILL.md"
+    }
+  ],
+  "adapted_resource_files": [
+    "references/examples/TOC.md"
+  ],
+  "external_skill_integrations_not_installed": [
+    "ste100",
+    "google-docs-style",
+    "design-doc-mermaid",
+    "plantuml"
+  ]
+}

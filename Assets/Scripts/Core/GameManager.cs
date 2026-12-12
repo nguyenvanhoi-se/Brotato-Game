@@ -44,6 +44,7 @@ public class GameManager : MonoBehaviour
     private bool movementWasEnabled;
     private WeaponAim[] weapons;
     private bool[] weaponsWereEnabled;
+    private ConceptBRunResult runResult;
 
     public void BindPlayerHealth(PlayerHealth selectedPlayerHealth)
     {
@@ -84,6 +85,7 @@ public class GameManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (runResult != null) runResult.Close();
         Time.timeScale = 1f;
     }
 
@@ -121,12 +123,16 @@ public class GameManager : MonoBehaviour
         State = GameState.MapClear;
         waveManager?.SaveNextMapCheckpoint();
         Time.timeScale = 0f;
+        if (waveManager != null)
+            runResult = ConceptBRunResult.Show(gameObject.scene, State, waveManager, waveManager.ContinueAfterMapClear, ReturnToLobby);
         return true;
     }
 
     internal bool ResumeFromMapClear()
     {
         if (State != GameState.MapClear) return false;
+        if (runResult != null) runResult.Close();
+        runResult = null;
         State = GameState.Playing;
         Time.timeScale = 1f;
         return true;
@@ -198,6 +204,13 @@ public class GameManager : MonoBehaviour
 
         // Dừng physics, đạn, quái và các bộ đếm dùng thời gian gameplay.
         Time.timeScale = 0f;
+        if (waveManager?.UsesMapClearScreen == true)
+        {
+            if (result == GameState.GameOver)
+                runResult = ConceptBRunResult.Show(gameObject.scene, result, waveManager, RestartRound, ReturnToLobby);
+            else if (result == GameState.Victory)
+                runResult = ConceptBRunResult.Show(gameObject.scene, result, waveManager, ReturnToLobby, null);
+        }
         Debug.Log(result == GameState.GameOver ? "GAME OVER" : $"WAVE {waveManager.CurrentWave} COMPLETE");
     }
 
@@ -223,50 +236,17 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(scenePath);
     }
 
-    private void DrawMapResult()
+    private static void ReturnToLobby()
     {
-        bool victory = State == GameState.Victory;
-        Color previous = GUI.color;
-        GUI.color = new Color(.07f, .045f, .10f, .86f);
-        GUI.DrawTexture(new Rect(0f, 0f, Screen.width, Screen.height), Texture2D.whiteTexture);
-        GUI.color = previous;
-
-        float width = Mathf.Min(430f, Screen.width - 24f);
-        var panel = new Rect((Screen.width - width) / 2f, (Screen.height - 186f) / 2f, width, 186f);
-        GUI.Box(panel, GUIContent.none);
-        var title = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 25, fontStyle = FontStyle.Bold };
-        title.normal.textColor = new Color(1f, .84f, .46f);
-        var detail = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 14 };
-        GUI.Label(new Rect(panel.x, panel.y + 20f, width, 38f), victory ? "CHIẾN THẮNG" : "QUA MÀN", title);
-        GUI.Label(new Rect(panel.x, panel.y + 70f, width, 28f),
-            victory ? $"Đã hoàn thành {waveManager.TotalMaps} map" : waveManager.ClearedMapName, detail);
-        if (GUI.Button(new Rect(panel.center.x - 90f, panel.y + 120f, 180f, 34f), victory ? "Về sảnh" : "Tiếp tục"))
-        {
-            if (victory)
-            {
-                Time.timeScale = 1f;
-                SceneManager.LoadScene("Assets/Scenes/MainMenu.unity");
-            }
-            else waveManager.ContinueAfterMapClear();
-        }
-        if (!victory && GUI.Button(new Rect(panel.center.x + 96, panel.y + 120f, 105f, 34f), "Về sảnh"))
-        {
-            Time.timeScale = 1f;
-            SceneManager.LoadScene("MainMenu");
-        }
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("Assets/Scenes/MainMenu.unity");
     }
 
     private void OnGUI()
     {
-        if (MinigameOpen) return;
+        if (MinigameOpen || runResult != null) return;
         if (playerHealth == null || waveManager == null)
         {
-            return;
-        }
-
-        if (State == GameState.MapClear || (State == GameState.Victory && waveManager.UsesMapClearScreen))
-        {
-            DrawMapResult();
             return;
         }
 
@@ -306,12 +286,6 @@ public class GameManager : MonoBehaviour
         if (GUI.Button(new Rect(x + 60f, y + 80f, 180f, 35f), "PLAY AGAIN"))
         {
             RestartRound();
-        }
-        if (State == GameState.GameOver && waveManager.UsesMapClearScreen &&
-            GUI.Button(new Rect(x + 60f, y + 123f, 180f, 32f), "Về sảnh"))
-        {
-            Time.timeScale = 1f;
-            SceneManager.LoadScene("MainMenu");
         }
     }
 }

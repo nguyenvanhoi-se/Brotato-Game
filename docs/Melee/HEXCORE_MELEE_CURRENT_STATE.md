@@ -1,5 +1,7 @@
 # Hiện trạng hệ Cận chiến HEXCORE sau refactor
 
+Các thẻ Cận chiến của `CharacterProgressionTest` tải 24 icon kỹ năng và ba ảnh chuyên nhánh từ `Resources/MeleeSelectionIcons`. Tên ảnh khớp tên hiện trên thẻ. Bị động và Chiêu cuối dùng bộ ảnh chung giữa ba nhánh, còn Lõi 1 (Q) và Lõi 2 (E) dùng ảnh tương ứng với từng nhánh.
+
 Giai đoạn 1–2 v2.1 có bộ mẫu Basic bốn form, P2, Huyết Ấn, Chấn Địa Trảm và Nguyệt Nha Trảm để duyệt phong cách. [Hình và kết quả kiểm thử mẫu](HEXCORE_VISUAL_POLISH_REPORT.md). [Đặc tả v2.1](HEXCORE_SKILL_VISUAL_POLISH_V2_1.md).
 
 Phần phân bổ kỹ năng và mô phỏng mới nhất nằm trong [báo cáo triển khai v2](HEXCORE_SKILL_REDESIGN_V2_IMPLEMENTATION.md). Các bảng tra legacy bên dưới mô tả mã nguồn, clip và vị trí asset v1 để đối chiếu.

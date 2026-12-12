@@ -26,6 +26,8 @@ Updated 2026-09-18. Unity 6000.3.22f1, URP 2D, existing Input System. Main enabl
 
 `MapManager` lấy nhạc từ `Resources/BiomeMusic` theo `biomeName` của map hiện tại. Một `AudioSource` phát lặp, giảm bài cũ về 0 trước khi chuyển sang bài mới và tăng âm lượng theo cài đặt nhạc menu. Fade dùng thời gian thực để dừng được cả khi trận kết thúc và gameplay đóng băng. Audio Preview Studio đọc cùng bốn MP3 ở nhóm âm nhạc.
 
+Trong BalancingTest, `GameManager` tạo Canvas `ConceptBRunResult` cho Game Over, Qua màn và Chiến thắng. Canvas dùng nền và ảnh bản đồ từ màn tải Concept B. Các thao tác tiếp tục chạy qua `WaveManager.ContinueAfterMapClear`, chơi lại qua `GameManager.RestartRound`. Canvas kết quả đóng trước khi tiếp tục bố trí bản đồ.
+
 ### Sân Audio Preview Scene
 
 Catalog Studio định tuyến các cue dùng chung về cùng đường dẫn tệp. Audio Preview lấy nền biome từ ảnh dự án, chạy rig Cận chiến với mốc theo bản phối và dựng pha khóa/mở khóa cho 105 từ đồng hồ phát âm thanh. Những lớp thu riêng của 105 nghe độc lập với sân. Khi không dùng video mẫu, sân giữ tuyến sprite/VFX cục bộ và lấy pose Pháp sư trực tiếp từ sheet gốc.
