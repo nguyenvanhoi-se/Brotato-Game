@@ -1,0 +1,24 @@
+TASK-05.04 Boss support lifecycle smoke — 2026-12-03
+Unity Editor 6000.3.25f1; BalancingTest Play Mode; no scene was saved.
+
+Test setup:
+- Started from a fresh BalancingTest run.
+- Used the test runner's private phase-advance hook to reach Moon Boss (the six farm transitions were not timed in this smoke).
+- Shortened Moon Boss target duration to 3 seconds and support interval to 0.5 seconds in runtime memory only; serialized design remains 45 seconds / 6 seconds.
+- Disabled Player incoming damage only for this focused lifecycle test.
+
+Observed:
+- Moon Boss entered; its configured Boss prefab remains a visual-only asset without EnemyHealth/AI, so the phase is explicitly BLOCKED from completion.
+- Three support enemies spawned, alive count reached but did not exceed the cap of 3.
+- Spawn configuration: HP 25, damage 10, speed 2.1, EXP 23. Runtime HP observed 26 after EnemyGrowth ran; EnemyGrowth increases HP from the spawn baseline over time.
+- After the 3-second target window expired, EnemySpawner stopped; spawn attempt and cap-blocked counters stayed unchanged for the next second.
+- Run remained on Moon, Boss phase, GameManager Playing. No victory was emitted.
+- Final log: `[Boss Support Smoke] PASS: supportSpawned=3, alive=3/3, MoonBossTarget=0, map=2, state=Playing, supportHP=26 (spawn config 25; EnemyGrowth active), supportXP=23, supportSpeed=2.1, spawnStopped=True; Boss not cleared.`
+
+Compile/runtime:
+- Forced Unity asset refresh in Edit Mode; latest Tundra build completed successfully after smoke runner updates.
+- No compile or runtime errors were reported by the successful smoke. Unity Account API warning is unrelated to project scripts.
+- Earlier smoke attempts are excluded: the first had Player damage enabled and ended in Game Over; a second used the old compiled runner because source changes had not yet been refreshed. This final run used the refreshed assembly.
+
+Limits:
+- This verifies Moon support spawning/cap/stopping and no false Boss victory only. It does not validate the real 45-second window, other maps, Boss combat, Elite lifecycle, or the complete farm-to-Boss route; farm transitions here were accelerated using the runner hook.

@@ -1,0 +1,13 @@
+mode,path,branch,level,slot,skill,target_hp,moving,group_size,trial,cast,hits,critical_hits,damage,area_damage,area_victims,group_kills,elapsed_s,cooldown_s,hp_before,hp_after,move_min,frozen,chilled,displacement,notes
+C,Mage,Light,50,Q,Hồi phục,100,false,5,1,true,0,0,0,0,0,0,4.007,5,321,346,1,false,false,0,survived
+C,Mage,Light,50,Q,Hồi phục,100,false,8,1,true,0,0,0,0,0,0,4.003,5,321,346,1,false,false,0,survived
+C,Mage,Light,50,Q,Hồi phục,100,false,5,2,true,0,0,0,0,0,0,4.002,5,321,346,1,false,false,0,survived
+C,Mage,Light,50,Q,Hồi phục,100,false,8,2,true,0,0,0,0,0,0,4.009,5,321,346,1,false,false,0,survived
+C,Mage,Light,50,E,Sóng xung kích,100,false,5,1,true,1,0,58,116,2,0,4.006,5,321,321,1,false,false,1,survived
+C,Mage,Light,50,E,Sóng xung kích,100,false,8,1,true,1,0,58,116,2,0,4.01,5,321,321,1,false,false,1,survived
+C,Mage,Light,50,E,Sóng xung kích,100,false,5,2,true,1,0,58,116,2,0,4.005,5,321,321,1,false,false,1,survived
+C,Mage,Light,50,E,Sóng xung kích,100,false,8,2,true,1,0,58,116,2,0,4.005,5,321,321,1,false,false,1,survived
+C,Mage,Light,50,R,Ngưng Đọng Thời Gian,100,false,5,1,true,0,0,0,0,0,0,6.004,12,321,321,0,false,false,0,survived
+C,Mage,Light,50,R,Ngưng Đọng Thời Gian,100,false,8,1,true,0,0,0,0,0,0,6.006,12,321,321,0,false,false,0,survived
+C,Mage,Light,50,R,Ngưng Đọng Thời Gian,100,false,5,2,true,0,0,0,0,0,0,6.003,12,321,321,0,false,false,0,survived
+C,Mage,Light,50,R,Ngưng Đọng Thời Gian,100,false,8,2,true,0,0,0,0,0,0,6.007,12,321,321,0,false,false,0,survived

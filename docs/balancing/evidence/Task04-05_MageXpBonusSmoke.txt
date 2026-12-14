@@ -1,0 +1,17 @@
+TASK-04/05 Mage XP bonus smoke
+Date: 2026-12-03
+Scene: BalancingTest.unity (Play Mode; runtime state not saved)
+
+Procedure
+- Restarted the existing BalancingTest runtime after a previous interrupted session had left Game Over active.
+- Invoked the Editor-only Mage XP Bonus Smoke menu command.
+- The harness awarded synthetic +1 EXP until Level 4, selected the existing Mage class card and first available Mage branch card, then read the live MageExperience multiplier and the existing GameplayProgressionRules constant.
+
+Observed result
+[Mage XP Bonus Smoke] PASS; level=4; mageMultiplier=1.2; expected=1.2; branch=Hỏa; XP was synthetic, not kill-earned.
+
+Conclusion
+- The existing Mage class selection applies the existing 1.2x (20%) EXP multiplier in BalancingTest.
+- This verifies selection-to-multiplier behavior and resumption after the branch choice. It does not prove EXP earned from a real enemy kill is multiplied correctly, nor the effect on level pacing.
+- Unity Editor.log recorded a successful Tundra build at line 57134 before this Play Mode run. Earlier failed compile attempts remain in the historical log; the corrected source compiled successfully.
+- No gameplay scene, prefab, runtime script, serialized gameplay stat, or main scene was changed or saved by the test.

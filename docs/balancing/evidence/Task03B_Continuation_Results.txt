@@ -1,0 +1,63 @@
+TASK-03B continuation — survival and focused multi-target repeats
+Date: 2026-12-03 (Asia/Saigon)
+Unity Editor: 6000.3.25f1. All new measurements ran in Play Mode on
+Assets/Scenes/CombatBalanceTest.unity, a disposable test copy.
+
+PASS — Controlled survival/contact pressure, Config C
+- 18 complete rows: SMG/Gun, QiSwordsman/Melee, Mage Light; levels 15 and 50;
+  active target groups 3, 5, and 8; 100 HP moving dummies; max observation 10 s.
+- Level was capped per sample, EXP gain suppressed, and EnemyGrowth disabled.
+  Player input was disabled and the target group chased a stationary actor.
+  Damage reception used CharacterProgressionTest's existing practice-contact
+  integration (10 damage with its normal per-player damage cooldown).
+- Gun cleared all 6 groups. At L15 it lost 20/30/60 HP for groups 3/5/8;
+  at L50 it lost 0/20/0 HP. Clear times ranged 1.517–5.322 s.
+- Melee and Mage did not clear any group within 10 s. Melee lost 116–122 HP
+  at L15 and 110 HP at L50; Mage lost 120 HP in all six samples. Melee dealt
+  54–253 total damage; Mage dealt 0–62. These are single samples, not win-rate
+  estimates. `hp_lost` is net HP delta, not raw attempted contact damage.
+- CSV: `CombatBalance_C_L15-50_HP100_multitarget_survival_representatives.csv`.
+
+PASS — Repeated level-50 Q/E/R group casts (Config C)
+- Added 36 rows, n=2 per Q/E/R slot and group size 5/8 for Shotgun, QiSwordsman,
+  and Mage Light. All casts accepted. Damage to Player remained disabled for
+  these offensive ability trials; therefore these rows do not measure survival.
+- Shotgun Q hit 5/5 and 8/8 targets across the repeats; R affected all 5/8 in
+  the corresponding groups; E dealt no direct damage in this observation.
+- QiSwordsman Q/E/R affected all 5/8 targets in the measured clusters. Q
+  restored 20 HP; skill damage/healing is limited by the test setup and is not
+  sustained DPS.
+- Mage Light Q restored 25 HP; E dealt 58 to each of two victims (116 total)
+  in both group sizes; R dealt no direct damage and recorded `move_min=0`
+  (time stop) in all four repeats. Target status fields are logged per primary
+  target only.
+- CSVs: `CombatBalance_C_focused_Shotgun_L50_HP100_multitarget_skills_repeat.csv`,
+  `CombatBalance_C_focused_QiSwordsman_L50_HP100_multitarget_melee_skills_repeat.csv`,
+  `CombatBalance_C_focused_Light_L50_HP100_multitarget_skills_repeat.csv`.
+
+BLOCKED — 12-target combat
+- The valid final target rosters in `GunSkillTestArena` and
+  `CharacterProgressionTest` have fixed arrays of length 8; abilities consume
+  those rosters. A Play Mode attempt at group 12 failed before taking a sample
+  with `Requested group exceeds the integrated test target pool: 8`.
+- Failure evidence: `CombatBalance_C_L50_HP100_skills_group12_capacity_blocked.csv`.
+  An earlier attempt that only cloned objects is invalid because the cloned
+  objects were not part of the ability target rosters. This is a test-harness
+  limitation; it does not establish a gameplay limit of 8. Expanding gameplay
+  rosters or adding another test system is outside this task's safe scope.
+
+Regression and Console
+- Ctrl+R script refresh compiled the current Editor test runner; final Unity
+  Console showed no C# errors. The new Play Mode batches reached the runner's
+  `Combat balance measurement written` completion log and had no Animator
+  inactive warning. Unity Account API access warning recurred; it is unrelated
+  to combat. Existing `CombatRegression_Task03B.txt` (120 checks) and
+  `MageRegression_Task03B.txt` were reused; not rerun because they execute on
+  non-isolated scenes and these changes only affect the isolated Editor runner.
+- Final working test scene returned to Edit Mode. No primary Gameplay, GameScene,
+  Magical scene, prefab, or serialized balance value was edited.
+
+Remaining: 12-target measurements; player-controlled movement/evasion and raw
+damage/healing event split in group survival; animation timing in a live gameplay
+scene; larger sample counts for survival and repeated multi-target behavior.
+No configuration is declared fully balanced based on these trials.

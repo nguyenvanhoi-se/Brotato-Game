@@ -1,0 +1,9 @@
+mode,path,branch,level,target_hp,moving,trial,hits,critical_hits,damage,elapsed_s,ttk_from_first_hit_s,dps,player_hp,player_speed,notes
+baseline,Melee,QiSwordsman,4,50,false,1,5,0,50,2.152,1.843,23.232,130,3.87,killed
+baseline,Melee,QiSwordsman,4,50,false,2,5,0,50,2.105,1.824,23.75,130,3.87,killed
+baseline,Melee,QiSwordsman,4,50,true,1,1,0,10,10.001,0,1,130,3.87,timeout
+baseline,Melee,QiSwordsman,4,50,true,2,1,0,10,10,0,1,130,3.87,timeout
+baseline,Melee,QiSwordsman,4,100,false,1,10,0,100,4.353,4.072,22.971,130,3.87,killed
+baseline,Melee,QiSwordsman,4,100,false,2,10,0,100,4.355,4.072,22.96,130,3.87,killed
+baseline,Melee,QiSwordsman,4,100,true,1,1,0,10,18.003,0,0.555,130,3.87,timeout
+FAIL,Play Mode stopped before measurement.

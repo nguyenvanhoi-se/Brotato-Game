@@ -1,0 +1,14 @@
+TASK-04/05 Mage Q/E/R Input System event smoke
+Date: 2026-12-03
+Unity: 6000.3.25f1
+Scene: BalancingTest, Play Mode
+
+Setup: selected Mage/Hỏa with Q, E, and R unlocked at Level 40 using the existing BalancingTest progression choices. The Editor-only runner queued one synthetic Input System key-down event at a time, called the existing CharacterProgressionTest.Update handler, and released the key between events.
+
+Observed Console result:
+[Mage QER Input Event Smoke] PASS; QCooldown=5.00; ECooldown=5.00; RRemaining=12.00; ROrbCharging=False; synthetic Input System key-down events passed through CharacterProgressionTest.Update in Play Mode.
+
+Compile evidence: Editor.log `*** Tundra build success (0.54 seconds), 5 items updated, 1709 evaluated` at line 67849.
+Play Mode evidence: Editor.log PASS line 68276. Unity Console filtered to this smoke showed one result and zero errors; the Console had one warning overall, not attributed to this smoke. Play Mode was stopped and the scene was not saved.
+
+Scope: this verifies the existing input-event-to-CharacterProgressionTest.Update route and cooldown acceptance for Mage/Hỏa in an isolated harness. Input events were synthesized by the test runner; this does not verify physical keyboard input, skill damage/heal/control effects, cooldown completion, other Mage elements, or Gun/Melee skill branches. No runtime gameplay values, scene, or prefab were changed.

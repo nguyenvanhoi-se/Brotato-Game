@@ -1,0 +1,28 @@
+TASK-04 — live character integration observations
+Date: 2026-12-03
+Scene: Assets/Scenes/BalancingTest.unity (isolated test scene)
+Method: Unity Editor Play Mode, manual observation; no main scene/prefab was saved.
+
+Observed in the prior Play Mode continuation:
+- Gun was selected through the existing CharacterProgressionTest choice UI. Its live arena actor fired automatically at EnemySpawner-owned Brown enemies; kills advanced the shared EXP HUD (Level 3 observed). Game Over followed when the actor reached zero HP.
+- Mage was selected and Fire branch activated through the same UI. The live Mage attacked spawned enemies, EXP advanced through Level 5, and the Level 6 branch upgrade choice opened. Selecting a card resumed combat.
+- Editor-only progression hook advanced the shared MageExperience with synthetic +1 EXP awards to Level 15. Existing choice cards were queued in order for Levels 6, 8, 11, 12, 14, and 15 (Q core); selecting each card retained the pending queue, and the game resumed after the final selection.
+- The synthetic progression run is not evidence that enemy kills supply the full EXP cadence. It verifies choice queue/pause flow only.
+
+Not verified in these observations:
+- Melee/Swordsman defeating a real spawned enemy and receiving kill EXP.
+- Lifesteal against live PlayerHealth; Melee damage/collision behavior, animation timing, and skills against live spawns.
+- Q/E/R casts and cooldowns in the live run.
+- Timer freeze duration during choice UI, progression persistence when changing maps after character selection, and restart after selecting each system.
+- Exact Mage EXP multiplier on a live enemy kill.
+
+An attempted GameScene CombatRegression while BalancingTest was active failed at its first scene precondition (expected managers/player/camera-follow in the saved GameScene). This is an invalid invocation, not a gameplay regression result. Do not treat it as PASS or FAIL for GameScene behavior.
+
+Unity log showed a successful Tundra script build at Editor.log line 50927 before the final Melee lifesteal guard edit. A subsequent Asset Refresh did not produce a new compile result. Compile after that final edit remains Needs verification.
+
+
+Follow-up after the live-roster fix (2026-12-03):
+- Root cause confirmed: live enemies were children of the configured Enemies parent, not EnemySpawner itself. The first Melee run had no targets and no kill EXP; this result is superseded by the post-fix run.
+- In post-fix BalancingTest Play Mode, Melee/Sát thủ visibly hit spawned enemies, earned kill EXP to progress beyond the synthetic L15 start, opened another passive choice, and used Q (Âm Bộ Trảm) with visible effect and a 16 damage indicator.
+- Runtime-only Player damage disable was active for the queue/target observation; HP survival and lifesteal healing are not verified. HP maximum grew with stat milestones, so those gains do not prove lifesteal.
+- See Task04-05_GameScene_Regression_LiveRosterFix.txt: GameScene regression 120/120 PASS, ALL CHECKS PASSED, 0 runtime errors.

@@ -1,0 +1,17 @@
+TASK-04/05 Melee lifesteal controlled Play Mode smoke
+Date: 2026-12-03
+Scene: BalancingTest.unity (runtime-only; scene not saved)
+
+Procedure
+- Started a fresh BalancingTest Play Mode session.
+- Editor-only runner selected the existing Melee/Sát thủ class and branch through the Level 4 choice. It disabled damage to the live Player and set current HP to a controlled missing-health value at runtime.
+- Refreshed the existing live EnemySpawner roster, then invoked MeleeController.ApplyTrainingDamage with the existing private PreviewTarget bound to one living spawned EnemyHealth. This executes the existing core-damage, live EnemyHealth.TakeDamage, CollectMeleeHeal and PlayerHealth.Heal path without changing assets.
+
+Observed result
+[Melee Lifesteal Smoke] PASS; branch=Sát thủ; lifeSteal=0.1; damage=26; expectedHeal=2; actualHeal=2; enemyHp=37->11; playerHp=90->92; activeRoster=True; damage method invoked by Editor harness; no input/animation timing asserted.
+
+Conclusion and limits
+- In this controlled sample, a real hit through the current Melee damage method applied 26 damage and healed exactly 2 HP at 10% lifesteal (floor rounding). The enemy belonged to the active spawn roster.
+- This invokes the damage method from an Editor harness. It does not verify normal input, hitbox/animation timing, enemy attacks, lifesteal at later levels, or survivability over a wave.
+- Unity compile succeeded (`Tundra build success`, Editor.log line 59076). Successful sample log at line 59404. Console showed 0 errors and one Unity/environment warning; no runtime exception from this test.
+- No gameplay scene/prefab/runtime script or serialized stat changed; Play Mode ended without saving.

@@ -1,0 +1,18 @@
+TASK-04/05 Mage kill-earned XP smoke
+Date: 2026-12-03
+Scene: BalancingTest.unity (Play Mode; no scene save)
+
+Procedure
+- Started a fresh BalancingTest Play Mode session.
+- Editor-only runner drove the existing Level 4 class/branch queue using synthetic +1 EXP, selected Mage and Hỏa, refreshed CharacterProgressionTest's live EnemySpawner roster, then defeated one living owned normal enemy through EnemyHealth.TakeDamage.
+- Compared cumulative XP before/after the synchronous defeat event to the serialized/derived base reward multiplied using MageExperience's active multiplier.
+
+Observed result
+[Mage Kill XP Smoke] PASS; baseReward=9; multiplier=1.2; expectedAward=11; actualAward=11; enemyMaxHp=36; activeRoster=True; branch=Hỏa; XP to reach Mage choice was synthetic.
+
+Conclusion and limits
+- A real spawned enemy in the active live roster awards XP through the existing CharacterProgressionTest path exactly once in this sample; the Mage 1.2x multiplier is applied (`RoundToInt(9 × 1.2) = 11`).
+- The kill event was real Play Mode; only progression to the Level 4 choice was synthetic. This is one controlled sample, not a level-pacing or XP-curve validation across maps/classes.
+- Unity Editor compile succeeded after the runner reflection fix (`Tundra build success`, Editor.log line 58681). Runtime log result is at line 58951. No runtime exception was emitted during the successful sample. Unity emitted an unrelated Account API network/focus warning.
+- A prior failed invocation logged a missing-reflection-method message because the harness looked up public `GetOwnedEnemies()` as nonpublic; it was not a gameplay result. The lookup was corrected, recompiled and the fresh run above passed.
+- No gameplay scene, prefab, runtime script, or serialized stat was saved or changed.

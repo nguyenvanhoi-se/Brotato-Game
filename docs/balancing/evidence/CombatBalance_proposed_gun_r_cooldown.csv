@@ -1,0 +1,7 @@
+mode,path,branch,level,slot,skill,target_hp,moving,trial,cast,hits,critical_hits,damage,area_damage,area_victims,elapsed_s,cooldown_s,hp_before,hp_after,move_min,frozen,chilled,displacement,notes
+proposed,Gun,Shotgun,40,R,Lốc lửa,100,false,1,true,7,2,100,300,3,6.007,12,240,240,1,false,false,0,survived
+proposed,Gun,Shotgun,40,R,Lốc lửa,100,false,2,true,6,2,100,300,3,6,12,240,240,1,false,false,0,survived
+proposed,Gun,SMG,40,R,Lốc lửa,100,false,1,true,6,2,100,300,3,6.006,12,240,240,1,false,false,0,survived
+proposed,Gun,SMG,40,R,Lốc lửa,100,false,2,true,5,4,100,300,3,6.003,12,240,240,1,false,false,0,survived
+proposed,Gun,Rocket,40,R,Lốc lửa,100,false,1,true,6,3,100,300,3,6.002,12,240,240,1,false,false,0,survived
+proposed,Gun,Rocket,40,R,Lốc lửa,100,false,2,true,5,4,100,300,3,6.01,12,240,240,1,false,false,0,survived

@@ -1,0 +1,18 @@
+TASK-04 selected-class restart and XP-owner smoke
+Date: 2026-12-03
+Scene: Assets/Scenes/BalancingTest.unity
+Unity Editor: 6000.3.25f1
+Result: PASS (isolated Play Mode, Editor-only driver)
+
+Procedure and observations:
+- Added synthetic +1 EXP awards to open the existing Level 4 class choice, then selected Melee/Sát thủ through CharacterProgressionTest's existing choice method.
+- Invoked GameManager.RestartRound. The freshly loaded BalancingTest contained exactly one CharacterProgressionTest and one MageExperience.
+- Selected class reset; progression was Level 1 with zero cumulative EXP, MapManager returned to Forest/map 0, WaveManager to phase 0, and Time.timeScale was 1.
+- Defeated one living EnemySpawner-owned normal enemy after the reload. Configured reward expected 8 EXP; progression total increased by exactly 8 EXP once.
+- Runtime log: [Selected Class Restart Smoke] PASS; progressionInstances=1; experienceInstances=1; classReset=True; levelXp=1/8; runReset=True; enemyReward=8; actualReward=8; singleReward=True.
+- Compile PASS: Tundra build success, Editor.log line 63759. Play Mode result: Editor.log line 64074. Successful run had no Console errors.
+- Scene returned to Edit Mode without saving. No gameplay scene, prefab or runtime combat code changed.
+
+Limits:
+- EXP used to open Level 4 was synthetic.
+- This checks reset and one post-restart enemy XP award only; it does not prove ordinary mouse-driven selection or long-run combat/survival.

@@ -1,0 +1,18 @@
+TASK-04/05 real combat → EXP smoke
+Date: 2026-12-03
+Scene: Assets/Scenes/BalancingTest.unity
+Unity Editor: 6000.3.25f1
+
+Method:
+- Normal Play Mode run of BalancingTest; no Editor combat smoke hook, no dummy arena, and no test target injected.
+- Player used the existing automatic fire. Mouse was placed over an approaching enemy to set aim; firing remained automatic.
+- EnemySpawner logs confirmed Enemy_Normal_Brown spawn. BalancingRunExperience accepted death rewards only from its configured EnemySpawner-owned enemy hierarchy.
+
+Observed Editor.log facts:
+- Player received +9 EXP from an already placed enemy, then +13 EXP when a spawned Enemy_Normal_Brown was defeated. The latter reward is the serialized phase reward and is independent of enemy HP.
+- After the spawned enemy reward: total EXP was 22, Player reached Level 2, with 12/15 EXP toward Level 3. LevelReached emitted once for Level 2 in this run.
+- Player then lost HP to ordinary enemy attacks and reached HP 0; `Player đã chết!` and `GAME OVER` were logged. This confirms the existing one-life end condition and shows the stationary test position was not survivable.
+- No upgrade-choice panel appeared; the current component only logs level events. This run does not prove branch/core choice, Q/E/R integration, queueing or pause/resume.
+- Scene was not saved after Play Mode; no serialized gameplay values changed.
+
+Conclusion: real spawned-enemy kill and one EXP award/level-up are verified. Full live progression/upgrade loop remains incomplete.

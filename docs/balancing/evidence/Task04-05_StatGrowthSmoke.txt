@@ -1,0 +1,11 @@
+TASK-04 baseline stat growth smoke
+Date: 2026-12-03
+Scene: Assets/Scenes/BalancingTest.unity (unsaved runtime test)
+Method: Unity Play Mode, Tools > Brotato > Run Balancing Test Stat Growth Smoke.
+
+Verified output:
+[Stat Growth Smoke] PASS: level=4, statMilestones=3, HP=120/130, speedMultiplier=1.075, damageMultiplier=1.300. leveledShot=13/13 (bulletCreated=True, targetFound=True, colliderFound=True).
+
+Assertions: Level 4 receives the existing Level 1, 2, and 3 stat milestones; maximum HP is 130 from base 100; movement multiplier is 1.075; WeaponAim progression damage multiplier is 1.3. The smoke spawns the actual Bullet through WeaponAim.Shoot(), then invokes that Bullet's OnTriggerEnter2D callback against a Brown EnemyHealth initialized to 100 HP. Enemy health falls to 87, confirming rounded projectile damage 13.
+
+Limits: The hit callback was invoked by the test runner, so this verifies projectile damage application and progression multiplier in Play Mode, not physical projectile travel/collision timing. Player current HP was 120 because unrelated enemy contact occurred during the smoke; only max HP was asserted. No gameplay scene/prefab asset was saved.

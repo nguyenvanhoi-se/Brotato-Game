@@ -1,0 +1,18 @@
+TASK-04/05 progression UI and input smoke
+Date: 2026-12-03
+Scene: Assets/Scenes/BalancingTest.unity
+Unity: 6000.3.25f1
+Mode: Play Mode; stopped afterward; no scene saved
+
+Observed through the GameView:
+- Level 4 class choice appeared; clicked Mage.
+- Mage branch choice appeared; clicked Fire (Hỏa).
+- Upgrade/passive choice cards appeared; clicked one card.
+- Existing Editor-only Progression Choice Smoke then advanced synthetic XP and drained the choice queue through Level 40. Console reported PASS, 14 choices, pausedAtEveryChoice=True, queueCleared=True. Q/E/R were unlocked/selected according to the selected cards; this was synthetic progression, not kill-earned pacing.
+- With GameView focused, sent Q, E, and R inputs. The subsequent screenshot showed Mage combat effects on screen, but the HUD continued to show skills ready and the inputs were sent in one short sequence. The observation does not isolate which key caused which effect and does not establish damage, cooldown, or per-skill success.
+- Unity Console showed 0 errors and 0 warnings at the end of the observed run. No runtime exception was visible.
+
+Result:
+- PASS: actual mouse selection works for the observed class, branch and one upgrade card; existing synthetic choice queue smoke still passes.
+- NEEDS VERIFICATION: isolated Q/E/R input-to-skill mapping, effect, damage/heal, cooldown, and all class/branch variants. Do not claim the three casts passed from the combined screenshot.
+- No runtime or serialized project files were changed by this smoke.

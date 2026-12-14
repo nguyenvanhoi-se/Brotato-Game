@@ -1,0 +1,13 @@
+TASK-04 Mage class, skills and upgrades retained across map transition
+Date: 2026-12-03
+Unity: 6000.3.25f1
+Scene: BalancingTest, Play Mode
+
+Procedure: an Editor-only harness used synthetic EXP to choose Mage/Hỏa at Level 4, then advance to Level 40 and resolve the existing queued class/branch/passive/core/ultimate choices through CharacterProgressionTest. It captured class, branch, Q/E/R selections, stat upgrade count, branch upgrade count, passive ranks, Level/EXP, and Mage XP multiplier. Three synthetic N key-down events were then passed through the existing WaveManager.Update handler to advance the three Forest farm phases and enter Moon. No direct call to the private AdvanceMapPhase method was used.
+
+Observed result (Editor.log line 69927):
+[Map Progression Persistence Smoke] PASS; map=1:Moon; phase=1; actorX=0->35; mapCenterX=35; actorMoved=True; levelXp=40/0->40/0; mageMultiplier=1.7; path=Mage; branch=0; QER=0/1/0; choices=15; statLevels=28; branchStatLevels=25; passives=3/1/1/3; choicesPreserved=True; progressionPreserved=True; synthetic XP/N events; WaveManager.Update transitions.
+
+Compile: `*** Tundra build success (0.68 seconds), 5 items updated, 1709 evaluated` (Editor.log line 69544). Unity Console showed the smoke PASS, zero errors, and one overall warning not attributed to this result. Play Mode was stopped and BalancingTest was not saved.
+
+Scope and limits: class, branch, all three selected core/ultimate slots, stat/branch upgrades, passives, level/EXP and Mage XP multiplier were unchanged across the tested Forest→Moon transition. The Level 4→40 progression and phase-end N events were synthetic; this does not establish kill-earned Level 40 pacing, natural 40-second timer expiry, other classes' skill snapshots, combat survivability, or a Boss outcome.

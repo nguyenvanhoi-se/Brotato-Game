@@ -1,0 +1,27 @@
+TASK-04/05 Play Mode evidence — 2026-12-03
+Unity Editor: 6000.3.25f1
+Scene: Assets/Scenes/BalancingTest.unity (cloned from GameScene)
+Runner: Tools > Brotato > Balancing Test smoke commands; Unity MCP tools unavailable.
+
+Observed logs:
+- [XP Smoke] PASS: kill reward exactly once (+13); multi-level overflow L5 2/30; L4/15/28/40/50 thresholds PASS; 6,370 EXP => L50.
+- [Map Data Smoke] PASS: 4 maps × 3×40s phases, serialized stats/caps/intervals/XP/budgets and Boss support settings valid. Boss combat prefabs present=False.
+- [Map Flow Smoke] PASS: Forest không có Boss; sang Moon giữ Level/EXP; Moon Boss chờ combat prefab, không tự thắng.
+- [Restart Smoke] PASS: map, phase, level, EXP and HP reset after BalancingTest reload.
+- [Spawner] Sinh quái: Enemy_Normal_Brown (observed in Play Mode). HUD showed Map 1/4, Phase 1/3, Level/EXP, HP and remaining phase time.
+- [MapFlow] BLOCKED: Moon Boss needs a combat prefab with EnemyHealth. Target duration is telemetry only; map remains uncleared.
+- Telemetry sample at Moon phase 2/3 and 3/3 recorded levelStart, unlock Q/E/R flags, XP, HP and map spawn counters; these phases were advanced by the smoke runner, not by waiting 40 seconds.
+
+Compile:
+- Latest Unity Editor refresh completed with `*** Tundra build success`; the older compiler errors in Editor.log precede the corrected source and are historical. No new C# compiler error appeared after the latest successful build.
+- Unity MCP package/tools were not callable in this session; Editor interaction and Play Mode were performed through the open Unity Editor.
+- Existing `CombatRegression` was run against unchanged `GameScene.unity`: 120/120 checks PASS, including legacy wave duration/interval, exact cap, HP/speed per enemy, timer clear/intermission/resume, Victory, restart, Game Over and zero runtime errors. Raw result: `Task04-05_GameScene_CombatRegression.txt`.
+- Timed Forest run completed in `evidence/Task04-05_TimedForest_Run.txt`: actual timer values 40.0/40.0/40.0 seconds and automatic transition to Moon. No kills occurred in this unattended test, so XP/level pace was not measured.
+
+Limits / not verified:
+- Forest's three 40-second phases were observed on the real runtime timer. Other maps have not had their full farm durations played; the earlier map-flow smoke invoked transitions directly through the Editor runner.
+- No upgrade choice panel, queued choices for multi-level gains, combat pause/resume for choices, EXP bar, branch/core selection, or Gun/Melee/Mage character selection exists in BalancingTest. HUD is the new minimal level/current EXP/total EXP box.
+- Mage's 1.3× EXP and selected Mage branch bonus are implemented in MageLevelProgression/CharacterProgressionTest, but those components/selection flow are absent from GameScene and not integrated into this scene.
+- Boss art prefabs lack EnemyHealth/AI; Boss spawn, kill lifecycle, support spawns and boss-phase completion are BLOCKED. Elite budget is serialized only; no Elite prefab/spawn behavior was added.
+- No evidence here establishes balance, win rate, level targets, Boss/Elite combat or full eight-minute gameplay.
+- GameScene.unity, Gameplay.unity, Magical.unity, prefabs, packages and primary combat values were not edited by this task's changes. Teammate dirty files were excluded from commits.

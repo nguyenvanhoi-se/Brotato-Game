@@ -1,0 +1,10 @@
+BalancingTest restart resets progression growth
+Date: 2026-12-03
+Scene: Assets/Scenes/BalancingTest.unity in Unity Editor Play Mode.
+Method: Tools > Brotato > Run Balancing Test Restart Smoke (Play Mode).
+
+Result: PASS. The runner adds 30 EXP to the live run to reach Level 3, confirms more than one stat milestone and increased max HP/speed/damage, then invokes the same GameManager.RestartRound path used by the game. After the BalancingTest scene reload, it confirms Forest/map 0, farm phase 0, Level 1, current EXP 0, total EXP 0, full HP 110/110, one initial stat milestone, movement multiplier 1.025 and damage multiplier 1.1.
+
+Interpretation: The run does not reset to raw Player prefab stats because the existing progression rules apply the Level 1 stat milestone at run start. The fresh-run values above are the correct baseline after Start. Scene and prefab files were not saved.
+
+Verification: Unity Editor displayed `[Restart Smoke] PASS: map, phase, level, EXP, HP, speed and damage growth reset after BalancingTest reload.` Latest source refresh reported `Tundra build success` (Editor.log line 47004). Earlier compiler errors in the log are from intermediate runner revisions; they were resolved before the passing run.

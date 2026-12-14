@@ -1,0 +1,18 @@
+TASK-04/05 — Melee live-enemy compatibility smoke
+Date: 2026-12-03
+Scene open: BalancingTest (Edit Mode)
+
+Result: PASS
+Unity Console:
+[Melee Live Enemy Compatibility] PASS: ordinaryPrefabAccepted=True, noRigidbodyAccepted=True, noRigidbodyShifted=True.
+
+Checks performed by the Editor-only smoke runner:
+- Bound the existing Enemy_Normal_Brown prefab's EnemyHealth into MeleeController.SetIntegratedTargets; this prefab does not carry the GunSkillTargetEffects marker used by the old practice-target path.
+- Bound a synthetic EnemyHealth + SpriteRenderer target with no Rigidbody2D.
+- Called PreviewTarget.Shift on the no-Rigidbody target and verified its Transform moved by the expected offset.
+- Unity refreshed scripts successfully immediately before the smoke (`Tundra build success`, Editor.log line 47705); no C# compile error was emitted for this revision.
+
+Scope and limits:
+- This verifies target binding and the fallback target-position update only. It does not prove Melee basic attacks/Q/E/R hit, damage, animation timing, cooldowns, or integration with the live Player movement/health.
+- The test creates transient Edit Mode objects and does not save a Scene or Prefab.
+- Console also retains an unrelated prior MageRegression precondition exception because Magical.unity was not open. It is not emitted by this smoke; the smoke itself logged PASS.

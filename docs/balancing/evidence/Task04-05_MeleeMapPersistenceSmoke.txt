@@ -1,0 +1,20 @@
+TASK-04 selected Melee map persistence smoke
+Date: 2026-12-03
+Scene: Assets/Scenes/BalancingTest.unity
+Unity Editor: 6000.3.25f1
+Result: PASS (isolated Play Mode, Editor-only selection/phase driver)
+
+Observed:
+- Existing level 4 choice UI path was opened using synthetic +1 EXP awards.
+- Existing class choice selected Melee and first available branch Sát thủ.
+- Existing WaveManager.AdvanceMapPhase was invoked three times to move from Forest farm to Moon farm; no Boss was implemented or cleared.
+- MapManager relocation moved the selected Melee actor from X=0 to the serialized Moon center X=35.
+- Progression remained Level 4, current EXP 0/0; EXP multiplier remained 1.0/1.0.
+- Runtime log: [Melee Map Persistence Smoke] PASS; map=1:Moon; phase=1; actorX=0->35; mapCenterX=35; actorMoved=True; levelXp=4/0->4/0; xpMultiplier=1; progressionPreserved=True.
+- Unity compiled the corrected Editor-only hook successfully (Tundra build success, Editor.log line 63022); Play Mode PASS logged at line 63561. An earlier draft compile had accessibility errors and was corrected before this run.
+- BalancingTest returned to Edit Mode without saving the scene. No runtime game script/prefab was changed.
+
+Limits:
+- Level 4 setup EXP was synthetic.
+- Phase advancement was invoked directly; this does not test natural 40-second timing.
+- This verifies selected Melee actor relocation and progression retention only, not movement, attacks, skills, survivability, or mouse-driven choice input.

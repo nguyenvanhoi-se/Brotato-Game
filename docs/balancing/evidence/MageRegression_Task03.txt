@@ -1,0 +1,45 @@
+PASS: Mage components are wired
+PASS: Projectile cast point matches the visible staff tip
+PASS: Mage camera follows with closer zoom
+PASS: Camera follows moved Mage in Play Mode
+PASS: Mage visual is enlarged
+PASS: Held staff sprite is assigned
+PASS: Held staff is large enough for preview
+PASS: Preview panel can change tiers and cores
+PASS: Effect atlas Heal
+PASS: Effect atlas Shockwave
+PASS: Effect atlas Gravity
+PASS: Effect atlas Fireball
+PASS: Effect atlas Explosion
+PASS: Effect atlas Burn
+PASS: Effect atlas IceBreath
+PASS: Effect atlas Freeze
+PASS: Effect atlas LightPillar
+PASS: Effect atlas Smite
+PASS: Effect atlas DarkMissile
+PASS: Effect atlas Implosion
+PASS: Effect atlas Curse
+PASS: Effect atlas TimeStop
+PASS: Effect atlas StarFall
+PASS: Effect atlas RuneCircle
+PASS: Effect atlas ArcaneOrb
+PASS: Effect atlas ArcaneMissiles
+PASS: Preview enemy prefab exists
+PASS: Q Heal restores 25 HP
+PASS: Q Shockwave deals 15 once
+PASS: Q Gravity damages and slows in area (HP 985->982, move 0.65, timeScale 1.00)
+PASS: Q Gravity pulls a stationary training target inward
+PASS: Fire explosion and burn apply
+PASS: Ice freezes after six accepted casts
+PASS: Light pulses trigger Judgement core
+PASS: Dark missile applies curse
+PASS: TimeStop halts normal enemy
+PASS: TimeStop queues spell damage
+PASS: Queued damage resolves after TimeStop
+PASS: Orb charge caps at six
+PASS: Charged orb missiles hit enemy
+PASS: StarFall lands five 12-damage strikes
+PASS: Boss ignores Mage control effects
+PASS: Boss still receives Mage damage
+PASS: No runtime errors
+ALL CHECKS PASSED
